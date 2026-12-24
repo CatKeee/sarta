@@ -1,0 +1,81 @@
+{
+  "title": "网站设置",
+  "description": "保存后一分钟内生效，不需要重启。",
+  "unsaved": "有未保存的修改",
+  "secretSet": "已设置，留空表示不修改",
+  "clear": "清空",
+  "cleared": "保存后将清空",
+  "testMail": "发送测试邮件",
+  "testMailTo": "收件邮箱",
+  "testMailSent": "测试邮件已发送",
+  "testMailHint": "使用已保存的设置发送，请先保存。",
+  "groups": {
+    "site": "站点",
+    "appearance": "外观",
+    "mail": "邮件",
+    "security": "安全",
+    "users": "用户",
+    "posts": "文章",
+    "seo": "搜索与分享",
+    "legal": "页脚与条款"
+  },
+  "fields": {
+    "site": {
+      "name": "站点名称",
+      "description": "站点描述",
+      "icp": "ICP 备案号",
+      "contactEmail": "联系邮箱",
+      "logo": "Logo",
+      "logoDark": "深色模式 Logo",
+      "favicon": "网站图标"
+    },
+    "appearance": {
+      "palette": "默认色板",
+      "mode": "默认明暗"
+    },
+    "mail": {
+      "host": "SMTP 服务器",
+      "port": "端口",
+      "user": "用户名",
+      "password": "密码",
+      "from": "发件人"
+    },
+    "audit": {
+      "retentionDays": "操作日志保留天数"
+    },
+    "users": {
+      "allowSignup": "允许注册"
+    },
+    "posts": {
+      "pageSize": "前台每页文章数"
+    },
+    "seo": {
+      "shareImage": "分享图",
+      "indexing": "允许搜索引擎收录"
+    },
+    "legal": {
+      "copyright": "版权信息",
+      "termsUrl": "服务条款链接",
+      "privacyUrl": "隐私政策链接"
+    }
+  },
+  "hints": {
+    "site": {
+      "logo": "显示在站点名称旁，建议使用正方形 SVG 或 PNG",
+      "logoDark": "选填，在深色背景上替换 Logo",
+      "favicon": "正方形 SVG、PNG 或 ICO，不小于 32 × 32",
+      "description": "用于搜索结果和链接预览"
+    },
+    "seo": {
+      "shareImage": "分享链接且页面自身没有图片时显示，建议 1200 × 630",
+      "indexing": "关闭后网站不会出现在搜索结果中"
+    },
+    "legal": {
+      "copyright": "留空则显示年份和站点名称"
+    },
+    "mail": {
+      "port": "465 直接使用 TLS，587 通过 STARTTLS 升级",
+      "from": "例如：示例 <no-reply@example.com>"
+    }
+  }
+}

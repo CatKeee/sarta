@@ -1,0 +1,39 @@
+# encode only compresses the listed types. text/event-stream is left out, or AI streaming would arrive in one lump
+# With a full https://domain a certificate is requested automatically; with http:// HTTPS is off (e.g. behind another proxy)
+{$ADMIN_URL} {
+	encode {
+		match {
+			header Content-Type text/html*
+			header Content-Type text/css*
+			header Content-Type text/javascript*
+			header Content-Type application/javascript*
+			header Content-Type application/json*
+			header Content-Type image/svg+xml*
+		}
+	}
+	reverse_proxy {$API_UPSTREAM:localhost:3001}
+}
+
+# #if web
+{$WEB_URL} {
+	encode {
+		match {
+			header Content-Type text/html*
+			header Content-Type text/css*
+			header Content-Type text/javascript*
+			header Content-Type application/javascript*
+			header Content-Type application/json*
+			header Content-Type image/svg+xml*
+		}
+	}
+	reverse_proxy /api/* {$API_UPSTREAM:localhost:3001}
+	reverse_proxy {$WEB_UPSTREAM:localhost:3000}
+}
+# #endif
+
+# #if docs-site
+{$DOCS_URL} {
+	encode
+	reverse_proxy {$DOCS_UPSTREAM:localhost:3002}
+}
+# #endif

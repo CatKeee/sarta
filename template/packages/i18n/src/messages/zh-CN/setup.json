@@ -1,0 +1,10 @@
+{
+  "title": "初始化",
+  "intro": "只需一次。之后都可以在设置里修改。",
+  "token": "初始化令牌",
+  "tokenHint": "在 API 的启动日志里",
+  "siteName": "站点名称",
+  "adminName": "管理员姓名",
+  "palette": "默认主题",
+  "submit": "完成初始化"
+}

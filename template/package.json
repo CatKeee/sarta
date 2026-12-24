@@ -1,0 +1,39 @@
+{
+  "name": "sarta-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:desktop": "node scripts/gen.mjs && pnpm --filter \"@app/desktop\" dev",
+    "build": "node scripts/gen.mjs && turbo build --filter=!@app/desktop*",
+    "verify": "node scripts/verify.mjs",
+    "test": "turbo test",
+    "typecheck": "node scripts/gen.mjs && turbo typecheck",
+    "lint": "oxlint --quiet",
+    "format": "oxfmt",
+    "gen": "node scripts/gen.mjs",
+    "new:module": "node scripts/new-module.mjs",
+    "cli": "pnpm --filter @app/api cli",
+    "db:generate": "pnpm --filter @app/api db:generate",
+    "i18n:check": "node scripts/check-i18n.mjs",
+    "check:agents": "node scripts/check-agents.mjs",
+    "ai:sync": "pnpm --filter @app/ai sync",
+    "ai:doctor": "pnpm --filter @app/api ai:doctor",
+    "ai:eval": "pnpm --filter @app/api ai:eval",
+    "desktop:build": "node scripts/gen.mjs && pnpm --filter \"@app/desktop\" bundle",
+    "desktop:keys": "node scripts/desktop-release.mjs keys",
+    "desktop:release": "node scripts/desktop-release.mjs release"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "turbo": "catalog:",
+    "typescript": "catalog:"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@10.33.4"
+}

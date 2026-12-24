@@ -1,0 +1,36 @@
+{
+  "title": "个人设置",
+  "groups": {
+    "account": "账户",
+    "preferences": "偏好"
+  },
+  "sections": {
+    "profile": "我的资料",
+    "security": "安全",
+    "general": "通用",
+    "appearance": "外观"
+  },
+  "changePassword": "修改密码",
+  "currentPassword": "当前密码",
+  "newPassword": "新密码",
+  "repeatPassword": "再次输入新密码",
+  "passwordChanged": "密码已修改，其他设备已退出",
+  "twoFactor": "双因素认证",
+  "twoFactorHint": "登录时除密码外还要输入验证器里的动态码。",
+  "next": "下一步",
+  "enable": "开启",
+  "disable": "关闭",
+  "scan": "用验证器扫码，再输入显示的 6 位数字",
+  "backupCodes": "备用码",
+  "backupHint": "每个只能用一次。请保存到安全的地方，之后不会再显示。",
+  "enabledDone": "双因素认证已开启",
+  "disabledDone": "双因素认证已关闭",
+  "editName": "修改名称",
+  "languageHint": "只影响你自己看到的界面",
+  "appearanceHint": "只在当前浏览器生效，不影响其他人。",
+  "passwordHint": "修改后其他设备会退出登录",
+  "enableTwoFactor": "开启双因素认证",
+  "disableTwoFactor": "关闭双因素认证",
+  "code": "动态码",
+  "backupSaved": "我已保存"
+}

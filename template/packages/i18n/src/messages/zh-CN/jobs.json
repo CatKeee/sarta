@@ -1,0 +1,15 @@
+{
+  "title": "任务",
+  "description": "后台任务和定时任务的执行情况。",
+  "job": "任务",
+  "attempts": "尝试次数",
+  "runAt": "执行时间",
+  "error": "错误信息",
+  "requeued": "已重新排队",
+  "status": {
+    "pending": "等待中",
+    "running": "执行中",
+    "done": "已完成",
+    "failed": "失败"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Turn an idea into a product you can ship",
+  "description": "The website, workspace and admin console are already connected. Start with your first feature.",
+  "start": "Get started",
+  "readDocs": "Read the docs",
+  "preview": {
+    "title": "Workspace",
+    "question": "Sum up this week's updates in three sentences",
+    "answer": "Scheduled publishing is in. File downloads can resume. Sign-in supports two-factor authentication."
+  },
+  "featuresTitle": "What's already here",
+  "features": {
+    "workspace": {
+      "title": "User workspace",
+      "body": "Sign-up, sign-in, password reset and account settings work out of the box."
+    },
+    "console": {
+      "title": "Admin console",
+      "body": "Manage people, permissions, settings and content. Every change is logged."
+    },
+    "ai": {
+      "title": "AI built in",
+      "body": "Chat, images, speech and video share one interface. Change models without touching code."
+    },
+    "themes": {
+      "title": "Themes and languages",
+      "body": "Six palettes in light and dark, with Chinese and English already translated."
+    }
+  },
+  "latest": "Latest posts",
+  "allPosts": "All posts"
+}

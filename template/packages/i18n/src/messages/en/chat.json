@@ -1,0 +1,9 @@
+{
+  "title": "Chat",
+  "emptyTitle": "What's on your mind?",
+  "emptyHint": "This chat stays on this page and clears when you refresh.",
+  "placeholder": "Type a message",
+  "clear": "New chat",
+  "thinking": "Reasoning",
+  "failed": "Couldn't get a reply"
+}

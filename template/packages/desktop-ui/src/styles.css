@@ -1,0 +1,13 @@
+@import "@app/ui/globals.css";
+@import "@fontsource-variable/inter";
+@source "./**/*.{ts,tsx}";
+
+:root {
+  --font-app: "Inter Variable";
+}
+body {
+  user-select: none;
+}
+:is(input, textarea, p, pre, code) {
+  user-select: text;
+}

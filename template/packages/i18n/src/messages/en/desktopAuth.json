@@ -1,0 +1,9 @@
+{
+  "title": "Sign in to the desktop app",
+  "confirm": "Sign in to {app} as {email}?",
+  "warning": "Continue only if you just started signing in from the app.",
+  "continue": "Continue",
+  "opened": "The app is open. You can close this page.",
+  "reopen": "Nothing happened? Open again",
+  "invalid": "This link is incomplete. Start again from the app."
+}

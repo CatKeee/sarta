@@ -1,0 +1,9 @@
+{
+  "title": "对话",
+  "emptyTitle": "想聊点什么？",
+  "emptyHint": "对话只保存在当前页面，刷新后会清空。",
+  "placeholder": "输入消息",
+  "clear": "新对话",
+  "thinking": "思考过程",
+  "failed": "回复失败"
+}

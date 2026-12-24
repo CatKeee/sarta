@@ -1,0 +1,12 @@
+{
+  "verify": {
+    "subject": "Verify your email",
+    "text": "Use the button below to verify your email. The link is valid for 1 hour. If this wasn't you, ignore this message.",
+    "action": "Verify email"
+  },
+  "reset": {
+    "subject": "Reset your password",
+    "text": "Use the button below to set a new password. The link is valid for 1 hour. If this wasn't you, ignore this message and your password stays the same.",
+    "action": "Reset password"
+  }
+}

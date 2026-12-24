@@ -1,0 +1,12 @@
+{
+  "title": "操作日志",
+  "description": "后台的每一次写操作。密码和密钥已打码。",
+  "who": "操作人",
+  "action": "操作",
+  "target": "对象",
+  "time": "时间",
+  "detail": "详情",
+  "searchPlaceholder": "搜索操作人、操作或对象",
+  "requestId": "请求编号",
+  "period": "时间范围"
+}

@@ -1,0 +1,22 @@
+[Unit]
+Description=App API and console
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=app
+WorkingDirectory=/srv/app/apps/api
+EnvironmentFile=/srv/app/.env
+Environment=NODE_ENV=production API_HOST=127.0.0.1 DATA_DIR=/srv/app-data
+ExecStart=/usr/bin/env node src/main.ts
+Restart=always
+RestartSec=3
+# Let running requests and jobs finish
+TimeoutStopSec=40
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/app-data
+
+[Install]
+WantedBy=multi-user.target

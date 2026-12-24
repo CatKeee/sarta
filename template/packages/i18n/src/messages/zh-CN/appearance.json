@@ -1,0 +1,30 @@
+{
+  "title": "外观",
+  "reset": "恢复站点默认",
+  "palette": {
+    "graphite": "石墨",
+    "blue": "湛蓝",
+    "pine": "松绿",
+    "iris": "鸢尾",
+    "clay": "陶土",
+    "paper": "纸页"
+  },
+  "mode": {
+    "title": "明暗",
+    "system": "跟随系统",
+    "light": "浅色",
+    "dark": "深色"
+  },
+  "radius": {
+    "title": "圆角",
+    "sharp": "直角",
+    "default": "适中",
+    "round": "圆润"
+  },
+  "size": {
+    "title": "尺寸",
+    "compact": "紧凑",
+    "default": "适中",
+    "large": "宽松"
+  }
+}

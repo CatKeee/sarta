@@ -1,0 +1,20 @@
+{
+  "title": "后台人员",
+  "description": "能登录管理后台的人。权限由角色决定。",
+  "create": "新建人员",
+  "edit": "编辑人员",
+  "roles": "角色",
+  "super": "超级管理员",
+  "noRoles": "未分配",
+  "twoFactor": "双因素",
+  "on": "已开启",
+  "off": "未开启",
+  "resetPassword": "重置密码",
+  "newPassword": "新密码",
+  "resetTwoFactor": "同时关闭双因素认证",
+  "resetHint": "此人的所有登录会立即失效。",
+  "passwordReset": "密码已重置",
+  "searchPlaceholder": "搜索姓名或邮箱",
+  "disableConfirm": "禁用「{name}」？",
+  "disableHint": "此人会立即退出登录，且无法再次登录。"
+}

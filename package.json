@@ -1,0 +1,44 @@
+{
+  "name": "create-sarta",
+  "version": "1.0.0",
+  "description": "Generate a TypeScript project with only the features you choose for your website, admin console, AI app or desktop app.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CatKeee/sarta.git"
+  },
+  "homepage": "https://github.com/CatKeee/sarta#readme",
+  "bugs": "https://github.com/CatKeee/sarta/issues",
+  "keywords": ["sarta", "scaffolding", "typescript", "fullstack", "react", "hono", "tauri", "electron"],
+  "type": "module",
+  "bin": {
+    "create-sarta": "cli/index.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "files": [
+    "cli/index.mjs",
+    "cli/generate.mjs",
+    "cli/manifest.mjs",
+    "cli/options.mjs",
+    "cli/to-postgres.mjs",
+    "template",
+    "cli/gitignore",
+    "README.zh-CN.md",
+    "CONTRIBUTING.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "prepack": "node -e \"require('node:fs').copyFileSync('template/.gitignore', 'cli/gitignore')\"",
+    "postpack": "node -e \"require('node:fs').rmSync('cli/gitignore', { force: true })\"",
+    "dev": "pnpm --dir template dev",
+    "preview": "node cli/preview.mjs",
+    "verify": "pnpm --dir template verify",
+    "test": "node cli/test.mjs",
+    "test:package": "node cli/test-package.mjs"
+  }
+}

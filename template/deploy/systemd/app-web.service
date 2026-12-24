@@ -1,0 +1,17 @@
+[Unit]
+Description=App website
+After=app-api.service
+
+[Service]
+User=app
+WorkingDirectory=/srv/app/apps/web/.next/standalone
+EnvironmentFile=/srv/app/.env
+# HOSTNAME must be localhost or 0.0.0.0; 127.0.0.1 causes an endless language redirect
+Environment=NODE_ENV=production PORT=3000 HOSTNAME=localhost API_ORIGIN=http://127.0.0.1:3001
+ExecStart=/usr/bin/env node apps/web/server.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

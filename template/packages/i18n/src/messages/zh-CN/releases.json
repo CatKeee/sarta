@@ -1,0 +1,45 @@
+{
+  "title": "版本管理",
+  "description": "发布桌面端安装包和自动更新。",
+  "create": "新建版本",
+  "edit": "编辑版本",
+  "version": "版本号",
+  "channel": "渠道",
+  "channels": {
+    "stable": "稳定版",
+    "beta": "测试版"
+  },
+  "notes": "更新说明",
+  "minVersion": "最低可用版本",
+  "minVersionHint": "低于此版本的应用必须更新。留空表示不强制。",
+  "rollout": "灰度比例（%）",
+  "status": {
+    "draft": "草稿",
+    "published": "已发布",
+    "withdrawn": "已撤回"
+  },
+  "artifacts": "安装包",
+  "addArtifact": "添加安装包",
+  "noArtifacts": "还没有安装包",
+  "platform": "系统",
+  "arch": "架构",
+  "kind": "用途",
+  "kinds": {
+    "installer": "下载安装包",
+    "tauri": "Tauri 自动更新",
+    "sparkle": "Sparkle 自动更新（macOS）",
+    "squirrel": "Squirrel 自动更新（Windows）"
+  },
+  "signature": "签名",
+  "build": "构建号",
+  "file": "文件",
+  "downloads": "{count} 次下载",
+  "publish": "发布",
+  "withdraw": "撤回",
+  "publishConfirm": "发布 {version}？",
+  "publishHint": "符合灰度范围的用户会立即收到更新。",
+  "withdrawConfirm": "撤回 {version}？",
+  "withdrawHint": "自动更新和下载会回到上一个已发布的版本。已更新的用户不受影响。",
+  "publishedDone": "已发布",
+  "withdrawnDone": "已撤回"
+}

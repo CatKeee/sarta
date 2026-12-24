@@ -1,0 +1,36 @@
+{
+  "title": "Personal settings",
+  "groups": {
+    "account": "Account",
+    "preferences": "Preferences"
+  },
+  "sections": {
+    "profile": "Profile",
+    "security": "Security",
+    "general": "General",
+    "appearance": "Appearance"
+  },
+  "changePassword": "Change password",
+  "currentPassword": "Current password",
+  "newPassword": "New password",
+  "repeatPassword": "Repeat new password",
+  "passwordChanged": "Password changed. Other devices were signed out",
+  "twoFactor": "Two-factor authentication",
+  "twoFactorHint": "Signing in will also need a code from your authenticator app.",
+  "next": "Next",
+  "enable": "Turn on",
+  "disable": "Turn off",
+  "scan": "Scan with your authenticator, then enter the 6-digit code",
+  "backupCodes": "Backup codes",
+  "backupHint": "Each works once. Store them somewhere safe. They won't be shown again.",
+  "enabledDone": "Two-factor authentication is on",
+  "disabledDone": "Two-factor authentication is off",
+  "editName": "Edit name",
+  "languageHint": "Only changes what you see",
+  "appearanceHint": "Applies to this browser only, not to other people.",
+  "passwordHint": "Changing it signs out your other devices",
+  "enableTwoFactor": "Turn on two-factor authentication",
+  "disableTwoFactor": "Turn off two-factor authentication",
+  "code": "Authenticator code",
+  "backupSaved": "I've saved them"
+}

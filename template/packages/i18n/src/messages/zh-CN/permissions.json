@@ -1,0 +1,25 @@
+{
+  "resources": {
+    "staff": "后台人员",
+    "role": "角色",
+    "user": "用户",
+    "setting": "网站设置",
+    "file": "文件",
+    "audit": "操作日志",
+    "job": "任务",
+    "system": "系统监控",
+    "ai": "AI",
+    "post": "文章",
+    "release": "版本"
+  },
+  "actions": {
+    "read": "查看",
+    "create": "新建",
+    "update": "修改",
+    "delete": "删除",
+    "publish": "发布",
+    "retry": "重试",
+    "write": "编辑",
+    "run": "调试"
+  }
+}

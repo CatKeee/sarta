@@ -1,0 +1,36 @@
+{
+  "title": "文件",
+  "description": "公开文件凭链接即可访问；私有文件只有后台人员能打开。",
+  "size": "大小",
+  "type": "类型",
+  "visibility": "可见性",
+  "public": "公开",
+  "private": "私有",
+  "copyLink": "复制链接",
+  "searchPlaceholder": "搜索文件名",
+  "upload": "上传文件",
+  "uploader": "上传人",
+  "link": "链接",
+  "rename": "重命名",
+  "makePublic": "设为公开",
+  "makePrivate": "设为私有",
+  "makePublicConfirm": "将「{name}」设为公开？",
+  "makePublicHint": "之后任何人凭链接都能打开，不需要登录。",
+  "privateHint": "只有后台人员能打开",
+  "publicHint": "任何人凭链接都能打开",
+  "types": {
+    "image": "图片",
+    "video": "视频",
+    "audio": "音频",
+    "other": "其他"
+  },
+  "dropHint": "也可以直接把文件拖到本页面",
+  "queue": {
+    "waiting": "等待中",
+    "done": "已上传",
+    "canceled": "已取消"
+  },
+  "cancelAll": "取消上传",
+  "preview": "预览 {name}",
+  "noPreview": "该类型不支持预览"
+}

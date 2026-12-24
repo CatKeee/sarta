@@ -1,0 +1,9 @@
+@import "@app/ui/globals.css";
+@import "@fontsource-variable/inter";
+@import "fumadocs-ui/css/shadcn.css";
+@import "fumadocs-ui/css/preset.css";
+@source "../{app,components}/**/*.{ts,tsx}";
+
+:root {
+  --font-app: "Inter Variable";
+}

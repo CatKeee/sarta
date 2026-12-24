@@ -1,0 +1,34 @@
+{
+  "title": "文章",
+  "description": "示例模块。新模块照着它写。",
+  "create": "写文章",
+  "edit": "编辑文章",
+  "fields": {
+    "title": "标题",
+    "slug": "网址标识",
+    "summary": "摘要",
+    "content": "正文",
+    "cover": "封面",
+    "locale": "语言",
+    "publishedAt": "发布时间"
+  },
+  "slugHint": "小写字母、数字和连字符",
+  "contentHint": "支持 Markdown",
+  "status": {
+    "draft": "草稿",
+    "scheduled": "待发布",
+    "published": "已发布",
+    "archived": "已下架"
+  },
+  "publish": "立即发布",
+  "schedule": "定时发布",
+  "scheduleAt": "发布时间",
+  "archive": "下架",
+  "published": "已发布",
+  "scheduled": "已安排发布",
+  "archived": "已下架",
+  "summarize": "AI 生成摘要",
+  "uploadCover": "上传封面",
+  "removeCover": "移除封面",
+  "searchPlaceholder": "搜索标题"
+}

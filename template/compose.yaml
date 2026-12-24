@@ -1,0 +1,90 @@
+# Production: cp .env.example .env, fill it in, then run docker compose up -d --build
+x-build: &build
+  context: .
+  dockerfile: deploy/Dockerfile
+x-args: &args
+  NODE_IMAGE: ${NODE_IMAGE:-node:24-slim}
+  NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org}
+x-common: &common
+  restart: unless-stopped
+  logging: { options: { max-size: 20m, max-file: "5" } }
+
+services:
+  api:
+    <<: *common
+    build: { <<: *build, target: api, args: *args }
+    env_file: .env
+    environment:
+      API_HOST: 0.0.0.0
+      API_PORT: "3001"
+      DATA_DIR: /data
+      # #if postgres
+      DATABASE_URL: postgres://app:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/app
+      # #endif
+      # #if redis
+      REDIS_URL: redis://redis:6379
+      # #endif
+    volumes: [data:/data]
+    # #if postgres
+    depends_on: { postgres: { condition: service_healthy } }
+    # #endif
+
+  # #if web
+  web:
+    <<: *common
+    build: { <<: *build, target: web, args: { <<: *args, WEB_URL: "${WEB_URL}" } }
+    environment: { WEB_URL: "${WEB_URL}" }
+    depends_on: { api: { condition: service_healthy } }
+  # #endif
+
+  # #if docs-site
+  docs:
+    <<: *common
+    build: { <<: *build, target: docs, args: { <<: *args, DOCS_URL: "${DOCS_URL}" } }
+    environment: { DOCS_URL: "${DOCS_URL}" }
+  # #endif
+
+  # #if postgres
+  postgres:
+    <<: *common
+    image: ${POSTGRES_IMAGE:-postgres:18-alpine}
+    environment: { POSTGRES_USER: app, POSTGRES_DB: app, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}" }
+    volumes: [postgres:/var/lib/postgresql]
+    healthcheck: { test: [CMD-SHELL, pg_isready -U app], interval: 5s, retries: 10 }
+  # #endif
+
+  # #if redis
+  redis:
+    <<: *common
+    image: ${REDIS_IMAGE:-redis:8-alpine}
+    volumes: [redis:/data]
+  # #endif
+
+  # Requests and renews HTTPS certificates automatically
+  caddy:
+    <<: *common
+    image: ${CADDY_IMAGE:-caddy:2-alpine}
+    ports: ["${HTTP_PORT:-80}:80", "${HTTPS_PORT:-443}:443"]
+    environment:
+      ADMIN_URL: ${ADMIN_URL}
+      API_UPSTREAM: api:3001
+      # #if web
+      WEB_URL: ${WEB_URL}
+      WEB_UPSTREAM: web:3000
+      # #endif
+      # #if docs-site
+      DOCS_URL: ${DOCS_URL}
+      DOCS_UPSTREAM: docs:3002
+      # #endif
+    volumes: [./deploy/caddy/Caddyfile:/etc/caddy/Caddyfile:ro, caddy:/data]
+    depends_on: [api]
+
+volumes:
+  data:
+  caddy:
+  # #if postgres
+  postgres:
+  # #endif
+  # #if redis
+  redis:
+  # #endif

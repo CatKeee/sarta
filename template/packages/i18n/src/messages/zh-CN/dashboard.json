@@ -1,0 +1,12 @@
+{
+  "title": "仪表盘",
+  "activity": "近 14 天后台操作",
+  "operations": "操作次数",
+  "stats": {
+    "staff": "后台人员",
+    "users": "用户",
+    "files": "文件",
+    "posts": "已发布文章",
+    "failedJobs": "失败任务"
+  }
+}

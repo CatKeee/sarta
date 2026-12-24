@@ -1,0 +1,41 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "react", "import", "unicorn", "oxc"],
+  "categories": { "correctness": "error", "suspicious": "off" },
+  "ignorePatterns": ["**/*.gen.ts", "**/migrations/**", "packages/ui/src/components/**"],
+  "rules": {
+    "no-console": "off",
+    "react/rules-of-hooks": "error",
+    "react/set-state-in-effect": "off",
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": ["@ai-sdk/*", "!@ai-sdk/react", "openai", "@anthropic-ai/*", "@google/genai"],
+            "message": "Use the ai object from apps/api/src/ai.ts. Provider SDKs may only appear in packages/ai"
+          }
+        ]
+      }
+    ]
+  },
+  "overrides": [
+    { "files": ["packages/ai/**"], "rules": { "no-restricted-imports": "off" } },
+    {
+      "files": ["apps/api/src/modules/**/*.service.ts", "apps/api/src/modules/**/*.repo.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["hono", "hono/*", "@orpc/*"],
+                "message": "Services and repos don't touch HTTP. Move this to *.admin.ts / *.app.ts / *.routes.ts"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

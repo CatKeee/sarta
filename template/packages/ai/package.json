@@ -1,0 +1,43 @@
+{
+  "name": "@app/ai",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./catalog": "./src/catalog.ts",
+    "./providers": "./src/providers.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "sync": "node scripts/sync-catalog.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/alibaba": "catalog:",
+    "@ai-sdk/anthropic": "catalog:",
+    "@ai-sdk/black-forest-labs": "catalog:",
+    "@ai-sdk/bytedance": "catalog:",
+    "@ai-sdk/cohere": "catalog:",
+    "@ai-sdk/deepgram": "catalog:",
+    "@ai-sdk/elevenlabs": "catalog:",
+    "@ai-sdk/fal": "catalog:",
+    "@ai-sdk/google": "catalog:",
+    "@ai-sdk/klingai": "catalog:",
+    "@ai-sdk/minimax": "catalog:",
+    "@ai-sdk/openai": "catalog:",
+    "@ai-sdk/openai-compatible": "catalog:",
+    "@ai-sdk/provider": "catalog:",
+    "@ai-sdk/replicate": "catalog:",
+    "@ai-sdk/voyage": "catalog:",
+    "@ai-sdk/xai": "catalog:",
+    "ai": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@app/config": "workspace:*",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

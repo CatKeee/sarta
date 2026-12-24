@@ -1,0 +1,25 @@
+{
+  "resources": {
+    "staff": "Staff",
+    "role": "Roles",
+    "user": "Users",
+    "setting": "Settings",
+    "file": "Files",
+    "audit": "Audit log",
+    "job": "Jobs",
+    "system": "System monitor",
+    "ai": "AI",
+    "post": "Posts",
+    "release": "Releases"
+  },
+  "actions": {
+    "read": "View",
+    "create": "Create",
+    "update": "Edit",
+    "delete": "Delete",
+    "publish": "Publish",
+    "retry": "Retry",
+    "write": "Edit",
+    "run": "Run"
+  }
+}

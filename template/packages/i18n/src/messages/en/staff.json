@@ -1,0 +1,20 @@
+{
+  "title": "Staff",
+  "description": "People who can sign in to this console. Roles decide what they can do.",
+  "create": "Add person",
+  "edit": "Edit person",
+  "roles": "Roles",
+  "super": "Super admin",
+  "noRoles": "None",
+  "twoFactor": "2FA",
+  "on": "On",
+  "off": "Off",
+  "resetPassword": "Reset password",
+  "newPassword": "New password",
+  "resetTwoFactor": "Also turn off two-factor authentication",
+  "resetHint": "This signs the person out everywhere.",
+  "passwordReset": "Password reset",
+  "searchPlaceholder": "Search name or email",
+  "disableConfirm": "Disable “{name}”?",
+  "disableHint": "They will be signed out immediately and can't sign in again."
+}

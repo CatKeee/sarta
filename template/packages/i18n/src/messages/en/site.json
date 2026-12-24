@@ -1,0 +1,17 @@
+{
+  "skip": "Skip to content",
+  "home": "Home",
+  "blog": "Blog",
+  "docs": "Docs",
+  "download": "Download",
+  "signIn": "Sign in",
+  "signUp": "Sign up",
+  "workspace": "Open workspace",
+  "contact": "Contact",
+  "notFound": "Page not found",
+  "notFoundHint": "The link may be broken, or the address mistyped.",
+  "error": "Something went wrong",
+  "errorHint": "Try again. If it keeps happening, contact us.",
+  "terms": "Terms",
+  "privacy": "Privacy"
+}

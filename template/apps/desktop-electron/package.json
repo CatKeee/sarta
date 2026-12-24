@@ -1,0 +1,37 @@
+{
+  "name": "@app/desktop-electron",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": ".vite/build/main.cjs",
+  "scripts": {
+    "dev": "electron-forge start",
+    "package": "electron-forge package",
+    "make": "electron-forge make",
+    "typecheck": "tsc --noEmit",
+    "bundle": "electron-forge make"
+  },
+  "dependencies": {
+    "electron-sparkle": "catalog:",
+    "electron-squirrel-startup": "catalog:"
+  },
+  "devDependencies": {
+    "@app/config": "workspace:*",
+    "@app/desktop-ui": "workspace:*",
+    "@app/ui": "workspace:*",
+    "@electron-forge/cli": "catalog:",
+    "@electron-forge/maker-squirrel": "catalog:",
+    "@electron-forge/maker-zip": "catalog:",
+    "@electron-forge/plugin-fuses": "catalog:",
+    "@electron-forge/plugin-vite": "catalog:",
+    "@electron/fuses": "catalog:",
+    "@tailwindcss/vite": "catalog:",
+    "@types/node": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "electron": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  },
+  "productName": "Sarta"
+}

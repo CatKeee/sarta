@@ -1,0 +1,9 @@
+{
+  "title": "Roles",
+  "description": "Name a set of permissions, then assign it to people.",
+  "create": "New role",
+  "edit": "Edit role",
+  "permissions": "Permissions",
+  "members": "{count, plural, one {# person} other {# people}}",
+  "selected": "{count} selected"
+}

@@ -1,0 +1,29 @@
+{
+  "note": "Maintained by hand; takes priority over catalog.json. models.dev lists few media models, so common IDs are included here for search. IDs were collected from public sources in December 2026 and have not each been verified with a real key.",
+  "models": {
+    "openai/gpt-image-2.6-sunburst": { "name": "GPT Image 2.6 Sunburst", "kind": "image" },
+    "openai/gpt-image-2.6-flare": { "name": "GPT Image 2.6 Flare", "kind": "image" },
+    "openai/gpt-image-2": { "name": "GPT Image 2", "kind": "image", "sunset": "2027-02-10" },
+    "openai/gpt-4o-mini-tts": { "name": "GPT-4o mini TTS", "kind": "speech", "sunset": "2027-01-06" },
+    "openai/tts-1": { "name": "TTS-1", "kind": "speech", "sunset": "2027-01-06" },
+    "openai/gpt-transcribe": { "name": "GPT Transcribe", "kind": "transcription" },
+    "openai/whisper-1": { "name": "Whisper", "kind": "transcription", "sunset": "2027-02-26" },
+    "volcengine/doubao-seedream-5-5-261028": { "name": "Seedream 5.5", "kind": "image" },
+    "byteplus/dreamina-seedance-2-6-261215": { "name": "Seedance 2.6", "kind": "video" },
+    "alibaba/wan3.0-video": { "name": "Wan 3.0 Video", "kind": "video" },
+    "alibaba/qwen3-rerank": { "name": "Qwen3 Rerank", "kind": "rerank" },
+    "alibaba/text-embedding-v4": { "name": "Text Embedding v4", "kind": "embedding" },
+    "minimax/MiniMax-H3": { "name": "MiniMax H3", "kind": "video" },
+    "minimax/MiniMax-H3-Image": { "name": "MiniMax H3 Image", "kind": "image" },
+    "xai/grok-imagine-image-2.0": { "name": "Grok Imagine Image 2.0", "kind": "image" },
+    "xai/grok-imagine-video-1.5": { "name": "Grok Imagine Video 1.5", "kind": "video" },
+    "elevenlabs/eleven_v4": { "name": "Eleven v4", "kind": "speech" },
+    "elevenlabs/scribe_v3": { "name": "Scribe v3", "kind": "transcription" },
+    "deepgram/nova-3": { "name": "Nova 3", "kind": "transcription" },
+    "voyage/voyage-4": { "name": "Voyage 4", "kind": "embedding" },
+    "voyage/rerank-3": { "name": "Voyage Rerank 3", "kind": "rerank" },
+    "cohere/rerank-v5.0-pro": { "name": "Cohere Rerank 5 Pro", "kind": "rerank" },
+    "jina/jina-reranker-v3.5": { "name": "Jina Reranker v3.5", "kind": "rerank" },
+    "siliconflow/Qwen/Qwen3-Reranker-8B": { "name": "Qwen3 Reranker 8B", "kind": "rerank" }
+  }
+}

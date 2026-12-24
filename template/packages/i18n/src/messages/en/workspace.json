@@ -1,0 +1,5 @@
+{
+  "home": "Home",
+  "greeting": "Hello, {name}",
+  "hint": "This is the workspace home. Replace it with your product."
+}

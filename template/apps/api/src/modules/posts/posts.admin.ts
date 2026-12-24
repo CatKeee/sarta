@@ -1,0 +1,36 @@
+import { dashboardStats } from "../../core/dashboard.ts"
+import { os } from "../../core/rpc.ts"
+import { fileReferences } from "../../core/storage.ts"
+import { countPublished, usesFile } from "./posts.repo.ts"
+import * as service from "./posts.service.ts"
+
+dashboardStats.push({ key: "posts", load: countPublished })
+fileReferences.push(usesFile)
+
+/** Handlers do three things: read input, call the service, add audit details. Permissions are declared in the contract and checked centrally */
+export const handlers = {
+  list: os.admin.posts.list.handler(({ input }) => service.listPosts(input)),
+  get: os.admin.posts.get.handler(({ input }) => service.getPost(input.id)),
+  create: os.admin.posts.create.handler(({ input, context }) => {
+    context.audit({ target: input.title })
+    return service.createPost(input)
+  }),
+  update: os.admin.posts.update.handler(({ input: { id, ...values }, context }) => {
+    context.audit({ target: values.title })
+    return service.updatePost(id, values)
+  }),
+  publish: os.admin.posts.publish.handler(async ({ input, context }) => {
+    const post = await service.publish(input.id, input.at)
+    context.audit({ target: post.title })
+    return post
+  }),
+  archive: os.admin.posts.archive.handler(async ({ input, context }) => {
+    const post = await service.archive(input.id)
+    context.audit({ target: post.title })
+    return post
+  }),
+  remove: os.admin.posts.remove.handler(async ({ input, context }) => {
+    context.audit({ target: (await service.removePost(input.id)).title })
+    return { ok: true as const }
+  }),
+}

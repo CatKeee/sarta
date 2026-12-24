@@ -1,0 +1,15 @@
+{
+  "title": "Jobs",
+  "description": "Background and scheduled jobs.",
+  "job": "Job",
+  "attempts": "Attempts",
+  "runAt": "Runs at",
+  "error": "Error",
+  "requeued": "Queued again",
+  "status": {
+    "pending": "Pending",
+    "running": "Running",
+    "done": "Done",
+    "failed": "Failed"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Set up your site",
+  "intro": "You only do this once. Everything can be changed later in settings.",
+  "token": "Setup token",
+  "tokenHint": "Printed in the API startup log",
+  "siteName": "Site name",
+  "adminName": "Admin name",
+  "palette": "Default theme",
+  "submit": "Finish setup"
+}

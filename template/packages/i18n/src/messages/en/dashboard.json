@@ -1,0 +1,12 @@
+{
+  "title": "Dashboard",
+  "activity": "Console activity, last 14 days",
+  "operations": "Actions",
+  "stats": {
+    "staff": "Staff",
+    "users": "Users",
+    "files": "Files",
+    "posts": "Published posts",
+    "failedJobs": "Failed jobs"
+  }
+}

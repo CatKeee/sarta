@@ -1,0 +1,34 @@
+{
+  "title": "Posts",
+  "description": "Example module. Build new modules like this one.",
+  "create": "New post",
+  "edit": "Edit post",
+  "fields": {
+    "title": "Title",
+    "slug": "Slug",
+    "summary": "Summary",
+    "content": "Content",
+    "cover": "Cover",
+    "locale": "Language",
+    "publishedAt": "Published"
+  },
+  "slugHint": "Lowercase letters, numbers and hyphens",
+  "contentHint": "Markdown supported",
+  "status": {
+    "draft": "Draft",
+    "scheduled": "Scheduled",
+    "published": "Published",
+    "archived": "Archived"
+  },
+  "publish": "Publish now",
+  "schedule": "Schedule",
+  "scheduleAt": "Publish at",
+  "archive": "Archive",
+  "published": "Published",
+  "scheduled": "Scheduled",
+  "archived": "Archived",
+  "summarize": "Summarize with AI",
+  "uploadCover": "Upload cover",
+  "removeCover": "Remove cover",
+  "searchPlaceholder": "Search title"
+}

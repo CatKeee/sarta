@@ -1,0 +1,30 @@
+{
+  "title": "Appearance",
+  "reset": "Use site default",
+  "palette": {
+    "graphite": "Graphite",
+    "blue": "Blue",
+    "pine": "Pine",
+    "iris": "Iris",
+    "clay": "Clay",
+    "paper": "Paper"
+  },
+  "mode": {
+    "title": "Mode",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "radius": {
+    "title": "Corners",
+    "sharp": "Sharp",
+    "default": "Default",
+    "round": "Round"
+  },
+  "size": {
+    "title": "Size",
+    "compact": "Compact",
+    "default": "Default",
+    "large": "Large"
+  }
+}

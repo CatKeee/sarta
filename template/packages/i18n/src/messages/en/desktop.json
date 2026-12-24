@@ -1,0 +1,22 @@
+{
+  "home": "Home",
+  "settings": "Settings",
+  "welcome": "Start here",
+  "welcomeHint": "This is the starting page. Replace it with your first feature.",
+  "account": "Account",
+  "signIn": "Sign in",
+  "signInHint": "You'll sign in with your browser, then come back here.",
+  "waiting": "Continue in your browser",
+  "signInFailed": "Sign-in didn't finish. Try again",
+  "about": "About",
+  "version": "Version {version}",
+  "checkUpdate": "Check for updates",
+  "upToDate": "You're up to date",
+  "available": "Version {version} is available",
+  "install": "Update and restart",
+  "installing": "Updating",
+  "updateFailed": "Update failed. Try again later",
+  "mustUpdate": "This version is no longer supported. Update to continue.",
+  "getInstaller": "Get the installer",
+  "unsupported": "Automatic updates aren't available for this install"
+}

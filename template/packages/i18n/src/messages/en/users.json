@@ -1,0 +1,9 @@
+{
+  "title": "Users",
+  "description": "People who signed up on the website.",
+  "verified": "Verified",
+  "unverified": "Unverified",
+  "searchPlaceholder": "Search name or email",
+  "disableConfirm": "Disable “{name}”?",
+  "disableHint": "The user will be signed out immediately and can't sign in again."
+}

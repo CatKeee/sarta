@@ -1,0 +1,45 @@
+{
+  "title": "Releases",
+  "description": "Publish desktop installers and automatic updates.",
+  "create": "New release",
+  "edit": "Edit release",
+  "version": "Version",
+  "channel": "Channel",
+  "channels": {
+    "stable": "Stable",
+    "beta": "Beta"
+  },
+  "notes": "Release notes",
+  "minVersion": "Minimum version",
+  "minVersionHint": "Older apps must update. Leave blank to not force updates.",
+  "rollout": "Rollout (%)",
+  "status": {
+    "draft": "Draft",
+    "published": "Published",
+    "withdrawn": "Withdrawn"
+  },
+  "artifacts": "Packages",
+  "addArtifact": "Add package",
+  "noArtifacts": "No packages yet",
+  "platform": "Platform",
+  "arch": "Architecture",
+  "kind": "Purpose",
+  "kinds": {
+    "installer": "Installer",
+    "tauri": "Tauri update",
+    "sparkle": "Sparkle update (macOS)",
+    "squirrel": "Squirrel update (Windows)"
+  },
+  "signature": "Signature",
+  "build": "Build number",
+  "file": "File",
+  "downloads": "{count, plural, one {# download} other {# downloads}}",
+  "publish": "Publish",
+  "withdraw": "Withdraw",
+  "publishConfirm": "Publish {version}?",
+  "publishHint": "Users in the rollout get this update right away.",
+  "withdrawConfirm": "Withdraw {version}?",
+  "withdrawHint": "Updates and downloads go back to the previous release. Users who already updated aren't affected.",
+  "publishedDone": "Published",
+  "withdrawnDone": "Withdrawn"
+}

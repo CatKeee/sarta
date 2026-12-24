@@ -1,0 +1,81 @@
+{
+  "title": "Settings",
+  "description": "Changes apply within a minute. No restart needed.",
+  "unsaved": "Unsaved changes",
+  "secretSet": "Already set. Leave blank to keep it",
+  "clear": "Clear",
+  "cleared": "Will be cleared on save",
+  "testMail": "Send test email",
+  "testMailTo": "Send to",
+  "testMailSent": "Test email sent",
+  "testMailHint": "Uses the saved settings, so save first.",
+  "groups": {
+    "site": "Site",
+    "appearance": "Appearance",
+    "mail": "Email",
+    "security": "Security",
+    "users": "Users",
+    "posts": "Posts",
+    "seo": "Search and sharing",
+    "legal": "Footer and legal"
+  },
+  "fields": {
+    "site": {
+      "name": "Site name",
+      "description": "Site description",
+      "icp": "ICP licence number",
+      "contactEmail": "Contact email",
+      "logo": "Logo",
+      "logoDark": "Logo for dark mode",
+      "favicon": "Browser icon"
+    },
+    "appearance": {
+      "palette": "Default palette",
+      "mode": "Default mode"
+    },
+    "mail": {
+      "host": "SMTP server",
+      "port": "Port",
+      "user": "Username",
+      "password": "Password",
+      "from": "From"
+    },
+    "audit": {
+      "retentionDays": "Audit log retention (days)"
+    },
+    "users": {
+      "allowSignup": "Allow sign-up"
+    },
+    "posts": {
+      "pageSize": "Posts per page on the website"
+    },
+    "seo": {
+      "shareImage": "Sharing image",
+      "indexing": "Allow search engines"
+    },
+    "legal": {
+      "copyright": "Copyright line",
+      "termsUrl": "Terms of service link",
+      "privacyUrl": "Privacy policy link"
+    }
+  },
+  "hints": {
+    "site": {
+      "logo": "Shown next to the site name. A square SVG or PNG works best",
+      "logoDark": "Optional. Replaces the logo on dark backgrounds",
+      "favicon": "Square SVG, PNG or ICO, at least 32 × 32",
+      "description": "Used by search engines and link previews"
+    },
+    "seo": {
+      "shareImage": "Shown when a link is shared and the page has no image of its own. 1200 × 630 works best",
+      "indexing": "Turn off to keep the website out of search results"
+    },
+    "legal": {
+      "copyright": "Leave empty to show the year and the site name"
+    },
+    "mail": {
+      "port": "465 uses TLS from the start, 587 upgrades with STARTTLS",
+      "from": "For example: Example <no-reply@example.com>"
+    }
+  }
+}

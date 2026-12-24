@@ -1,0 +1,22 @@
+{
+  "home": "首页",
+  "settings": "设置",
+  "welcome": "从这里开始",
+  "welcomeHint": "这是桌面端的起始页，换成你的第一个功能。",
+  "account": "账号",
+  "signIn": "登录",
+  "signInHint": "会在浏览器里完成登录，然后回到这里。",
+  "waiting": "请在浏览器里继续",
+  "signInFailed": "登录没有完成，请重试",
+  "about": "关于",
+  "version": "版本 {version}",
+  "checkUpdate": "检查更新",
+  "upToDate": "已是最新版本",
+  "available": "有新版本 {version}",
+  "install": "更新并重启",
+  "installing": "正在更新",
+  "updateFailed": "更新失败，请稍后重试",
+  "mustUpdate": "当前版本已停用，请更新后继续使用。",
+  "getInstaller": "前往下载",
+  "unsupported": "当前安装方式不支持自动更新"
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Files",
+  "description": "Anyone with the link can open public files. Private files need console access.",
+  "size": "Size",
+  "type": "Type",
+  "visibility": "Visibility",
+  "public": "Public",
+  "private": "Private",
+  "copyLink": "Copy link",
+  "searchPlaceholder": "Search file name",
+  "upload": "Upload files",
+  "uploader": "Uploaded by",
+  "link": "Link",
+  "rename": "Rename",
+  "makePublic": "Make public",
+  "makePrivate": "Make private",
+  "makePublicConfirm": "Make “{name}” public?",
+  "makePublicHint": "Anyone with the link will be able to open it, without signing in.",
+  "privateHint": "Only people with console access can open them",
+  "publicHint": "Anyone with the link can open them",
+  "types": {
+    "image": "Images",
+    "video": "Videos",
+    "audio": "Audio",
+    "other": "Other"
+  },
+  "dropHint": "You can also drop files anywhere on this page",
+  "queue": {
+    "waiting": "Waiting",
+    "done": "Uploaded",
+    "canceled": "Canceled"
+  },
+  "cancelAll": "Cancel uploads",
+  "preview": "Preview {name}",
+  "noPreview": "No preview for this type"
+}

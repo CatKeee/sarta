@@ -1,0 +1,9 @@
+{
+  "title": "用户",
+  "description": "在前台注册的用户。",
+  "verified": "已验证",
+  "unverified": "未验证",
+  "searchPlaceholder": "搜索姓名或邮箱",
+  "disableConfirm": "禁用「{name}」？",
+  "disableHint": "该用户会立即退出登录，且无法再次登录。"
+}

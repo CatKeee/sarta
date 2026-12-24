@@ -1,0 +1,17 @@
+[Unit]
+Description=App docs
+After=network-online.target
+
+[Service]
+User=app
+WorkingDirectory=/srv/app/apps/docs/.next/standalone
+EnvironmentFile=/srv/app/.env
+# HOSTNAME must be localhost or 0.0.0.0; 127.0.0.1 causes an endless language redirect
+Environment=NODE_ENV=production PORT=3002 HOSTNAME=localhost
+ExecStart=/usr/bin/env node apps/docs/server.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
