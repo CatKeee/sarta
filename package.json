@@ -1,6 +1,6 @@
 {
   "name": "create-sarta",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "Generate a TypeScript project with only the features you choose for your website, admin console, AI app or desktop app.",
   "license": "MIT",
   "repository": {
