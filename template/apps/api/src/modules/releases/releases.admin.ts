@@ -1,7 +1,9 @@
 import { os } from "../../core/rpc.ts"
+import { newsSources } from "../../core/workbench.ts"
 import * as service from "./releases.service.ts"
 
 const ok = { ok: true as const }
+newsSources.push({ kind: "releasePublished", permission: "release:read", load: service.publishedSince })
 
 export const handlers = {
   list: os.admin.releases.list.handler(({ input }) => service.listReleases(input)),

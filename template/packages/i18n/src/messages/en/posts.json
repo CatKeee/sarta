@@ -14,7 +14,7 @@
     "category": "Category"
   },
   "slugHint": "Lowercase letters, numbers and hyphens",
-  "contentHint": "Markdown supported",
+  "contentHint": "Markdown supported. Paste or drop pictures to insert them",
   "status": {
     "draft": "Draft",
     "scheduled": "Scheduled",

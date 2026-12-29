@@ -26,6 +26,7 @@
   "PERMISSION_ESCALATION": "You can't grant permissions you don't have",
   "ROLE_IN_USE": "People still have this role. Reassign them first",
   "ROLE_NAME_TAKEN": "A role with this name already exists",
+  "FILE_EMPTY": "This file is empty",
   "FILE_IN_USE": "This file is in use",
   "FILE_TOO_LARGE": "File is too large",
   "MAIL_FAILED": "Couldn't send the email. Check the mail settings",
@@ -44,5 +45,6 @@
   "RELEASE_SIGNATURE_REQUIRED": "This package type requires a signature",
   "DESKTOP_CODE_INVALID": "Sign-in expired. Start again from the app",
   "FILE_TYPE_NOT_ALLOWED": "This file type isn't allowed here",
-  "TODO_LIMIT": "Your to-do list is full. Clear some finished ones first"
+  "TODO_LIMIT": "Your to-do list is full. Clear some finished ones first",
+  "EVENT_LIMIT": "Your schedule is full. Delete some old entries first"
 }

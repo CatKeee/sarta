@@ -40,6 +40,8 @@ export function PasswordInput({
         spellCheck={false}
         disabled={disabled}
         className={cn(
+          // The button lies on top of the box, so the browser's autofill color reaches the right edge too
+          "pr-9!",
           text && !visible && "[-webkit-text-security:disc] placeholder:[-webkit-text-security:none]",
           className,
         )}
@@ -51,7 +53,7 @@ export function PasswordInput({
         })}
         {...props}
       />
-      <InputGroupAddon align="inline-end">
+      <InputGroupAddon align="inline-end" className="absolute inset-y-0 right-0">
         <InputGroupButton
           size="icon-xs"
           disabled={disabled}

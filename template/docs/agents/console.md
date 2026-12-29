@@ -20,7 +20,10 @@ Every page is a `<Page>`: it fills the window and its header (title, optional ta
   <FilterBar
     query={query}
     search={<SearchInput />}
-    filters={[{ label, active, control }]}
+    filters={[
+      choiceFilter(label, value, options, (status) => go({ status })),
+      periodFilter(label, search, go),
+    ]}
     filtered
     onReset
     actions={<ListAction onClick>New</ListAction>}
@@ -40,7 +43,7 @@ Every page is a `<Page>`: it fills the window and its header (title, optional ta
 </Page>
 ```
 
-Only the header and the footer have a dividing line; don't add one under the filters. Content starts at the left edge, forms too, and is never centered. `actions` on `<Page>` is for buttons about the whole page, such as "Publish" in an editor.
+Only the header and the footer have a dividing line; don't add one under the filters. Content starts at the left edge, forms too; only the workbench is centered. `actions` on `<Page>` is for buttons about the whole page, such as "Publish" in an editor.
 
 On phones the filters move into a drawer and table rows become cards, both from the same props. The first column is the card's title; a column with the key `actions` stays at the right edge.
 
@@ -51,14 +54,14 @@ On phones the filters move into a drawer and table rows become cards, both from 
 | Page frame, tabs, back button | `Page`, `PageBody`, `PageFooter`, `PageTab`; keep the current tab in `?tab=` |
 | Lists, pagination, loading and empty states | `DataTable`; for rows that aren't a table, `ListArea` |
 | Something else that fills the page and scrolls | `ScrollPane` in `@app/ui/blocks/scroll-pane`; `DataTable`, `ListArea` and `PageBody` already use it |
-| Search and filters | `FilterBar`, `SearchInput`, `ListAction` for the "New" button |
+| Search and filters | `FilterBar`, `SearchInput`, `choiceFilter` for one value out of several, `periodFilter` for dates, `ListAction` for the "New" button |
 | Form dialogs, confirmation | `FormDialog`, `useConfirm()` |
 | Row actions | `RowMenu` |
 | Inputs | `TextField`, `SelectField` and others in `@app/ui/blocks/fields`, with labels and errors built in |
 | Passwords | `PasswordField`; add `secret` for API keys and the like, so password managers leave them alone |
 | Dates | `DateField`, `DatePicker`, `DateRangePicker` in `@app/ui/blocks/date-picker`; `withTime` adds hours and minutes. A range always ends at the last moment of its last day |
 | Form state and validation | `useForm(zod schema from the contract, initial values)` |
-| Uploads | `ImageField` for one image, `UploadButton` for one file, `useUploads()` with `Dropzone` for several |
+| Uploads | `ImageField` for one picture, `FileField` for one file, `MarkdownField` for text with pictures, `useUploads()` with `Dropzone` and `UploadRow` for several |
 | Dates, numbers, file sizes | `useFormat()` |
 | Permission checks | `useCan()` |
 
@@ -72,6 +75,8 @@ On phones the filters move into a drawer and table rows become cards, both from 
 - Requests only use `api.admin.module.method.queryOptions()` and `.mutationOptions()`, never `fetch`.
 - Failed mutations show an error by themselves, and successful ones refresh every query. No need to handle each one.
 - Filters and page numbers go in the URL (`validateSearch: listSearch.extend(…)`), so they survive a refresh. Changing a filter goes back to page 1.
+- Give a list the two to four filters people would look for: status, category or type, and a date. A date filter needs `listSearch.extend({ ...periodSearch })` here, `...periodInput(search)` in the request, `listQuery.extend({ ...period })` in the contract and `within(column, input)` in the query.
 - Few fields: a dialog. Many fields or long text: a separate page, with `useBlocker` to protect unsaved changes.
-- The home page is the workbench (`routes/_app/index.tsx`). Every staff member sees it whatever their role, so it only shows what is theirs: their menu entries, to-dos and own recent actions. Company-wide numbers belong on the dashboard, which needs `dashboard:read`.
+- The home page is the workbench (`routes/_app/index.tsx`, cards in `components/workbench/`). Every staff member sees it whatever their role: their own to-dos, schedule and shortcuts, plus announcements. Company-wide totals belong on the dashboard, which needs `dashboard:read`.
+- Modules add to the workbench from their `*.admin.ts`: `todayStats.push({ key, order, permission, load })` for a figure compared with yesterday (message `workbench.today.<key>`), and `newsSources.push({ kind, permission, load })` for things worth knowing. A new `kind` goes in `NewsKind` in the contract, in `components/workbench/news.tsx` and in `workbench.news.kinds`. People without the permission get neither, so choose the one that guards the data itself.
 - Dashboard stats: `dashboardStats.push({ key, permission, load })` in the module's `*.admin.ts`, with the message key `dashboard.stats.<key>`. People without that permission don't get the number.

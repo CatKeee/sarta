@@ -51,6 +51,8 @@ for (const [file, text] of source("{apps/api/src,packages/contract/src}/**/*.ts"
     need(`errors.${code}`, file)
   for (const [, key] of text.matchAll(/dashboardStats\.push\([\s\S]*?key: "(\w+)"/g))
     need(`dashboard.stats.${key}`, file)
+  for (const [, key] of text.matchAll(/todayStats\.push\([\s\S]*?key: "(\w+)"/g))
+    need(`workbench.today.${key}`, file)
 }
 if (existsSync(path.join(root, "packages/contract"))) {
   const { permissionGroups, settings } = await import(path.join(root, "packages/contract/src/index.ts"))

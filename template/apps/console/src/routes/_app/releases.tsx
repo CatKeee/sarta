@@ -1,5 +1,5 @@
 import type { ApiOutputs } from "@app/contract"
-import { admin, Arch, ArtifactKind, Channel, Platform } from "@app/contract/modules/releases"
+import { admin, Arch, ArtifactKind, Channel, Platform, ReleaseStatus } from "@app/contract/modules/releases"
 import { Badge } from "@app/ui/components/badge"
 import { Button } from "@app/ui/components/button"
 import {
@@ -17,12 +17,19 @@ import { PackageIcon, XIcon } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
 import { useTranslations } from "use-intl"
-import { FilterBar, ListAction, ListArea, listSearch } from "@/components/data-table"
+import {
+  choiceFilter,
+  FilterBar,
+  ListAction,
+  ListArea,
+  listSearch,
+  SearchInput,
+} from "@/components/data-table"
 import { FormDialog, useConfirm } from "@/components/dialogs"
-import { NumberField, SelectField, SimpleSelect, TextareaField, TextField } from "@app/ui/blocks/fields"
+import { FileField } from "@/components/file-field"
+import { NumberField, SelectField, TextareaField, TextField } from "@app/ui/blocks/fields"
 import { Page } from "@/components/page"
 import { RowMenu } from "@/components/row-menu"
-import { UploadButton } from "@/components/upload-button"
 import type { UploadedFile } from "@app/contract/modules/files"
 import { api } from "@/lib/api"
 import { useForm } from "@app/ui/blocks/form"
@@ -34,7 +41,10 @@ export const Route = createFileRoute("/_app/releases")({
   staticData: {
     nav: { title: "releases", group: "content", order: 30, icon: PackageIcon, permission: "release:read" },
   },
-  validateSearch: listSearch.extend({ channel: Channel.optional().catch(undefined) }),
+  validateSearch: listSearch.extend({
+    channel: Channel.optional().catch(undefined),
+    status: ReleaseStatus.optional().catch(undefined),
+  }),
   component: ReleasesPage,
 })
 type Release = ApiOutputs["admin"]["releases"]["list"]["items"][number]
@@ -46,16 +56,30 @@ function ReleasesPage() {
   const can = useCan()
   const confirm = useConfirm()
   const search = Route.useSearch()
-  const { page = 1, pageSize, channel } = search
+  const { page = 1, pageSize, q, channel, status } = search
   const navigate = Route.useNavigate()
-  const filtered = !!channel
   /** Any change of filter starts again from the first page */
   const filter = (next: Partial<typeof search>) =>
     void navigate({ search: (s) => ({ ...s, ...next, page: undefined }) })
+  const filters = [
+    choiceFilter(
+      t("releases.channel"),
+      channel,
+      Channel.options.map((c) => ({ value: c, label: t(`releases.channels.${c}`) })),
+      (v) => filter({ channel: v }),
+    ),
+    choiceFilter(
+      t("common.status"),
+      status,
+      ReleaseStatus.options.map((s) => ({ value: s, label: t(`releases.status.${s}`) })),
+      (v) => filter({ status: v }),
+    ),
+  ]
+  const filtered = !!q || filters.some((f) => f.active)
   const [dialog, setDialog] = useState<{ type: "form"; row?: Release } | { type: "artifact"; row: Release }>()
   const query = useQuery(
     api.admin.releases.list.queryOptions({
-      input: { page, pageSize, channel },
+      input: { page, pageSize, q, channel, status },
       placeholderData: keepPreviousData,
     }),
   )
@@ -85,23 +109,14 @@ function ReleasesPage() {
         query={query}
         filtered={filtered}
         onReset={() => void navigate({ search: { pageSize } })}
-        filters={[
-          {
-            label: t("releases.channel"),
-            active: !!channel,
-            control: (
-              <SimpleSelect
-                aria-label={t("releases.channel")}
-                value={channel ?? "all"}
-                onChange={(v) => filter({ channel: v === "all" ? undefined : v })}
-                options={[
-                  { value: "all" as const, label: `${t("releases.channel")}: ${t("common.all")}` },
-                  ...Channel.options.map((c) => ({ value: c, label: t(`releases.channels.${c}`) })),
-                ]}
-              />
-            ),
-          },
-        ]}
+        search={
+          <SearchInput
+            value={q}
+            placeholder={t("releases.searchPlaceholder")}
+            onChange={(v) => filter({ q: v })}
+          />
+        }
+        filters={filters}
       />
       <ListArea
         query={query}
@@ -332,24 +347,15 @@ function ArtifactForm({ row, onClose }: { row: Release; onClose: () => void }) {
       pending={add.isPending}
       onSubmit={form.submit((v) => add.mutate({ id: row.id, ...v }))}
     >
-      <div className="flex flex-col items-start gap-2">
-        <UploadButton
-          label={t("file")}
-          onUploaded={(f) => {
-            setFile(f)
-            set("fileId", f.id)
-          }}
-        />
-        {file ? (
-          <span className="text-sm break-all">{file.name}</span>
-        ) : (
-          errors.fileId && (
-            <span role="alert" className="text-sm text-destructive">
-              {errors.fileId}
-            </span>
-          )
-        )}
-      </div>
+      <FileField
+        label={t("file")}
+        value={file}
+        error={errors.fileId}
+        onChange={(next) => {
+          setFile(next)
+          set("fileId", next?.id ?? "")
+        }}
+      />
       <SelectField
         label={t("kind")}
         value={values.kind}

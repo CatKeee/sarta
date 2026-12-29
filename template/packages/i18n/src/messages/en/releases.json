@@ -41,5 +41,6 @@
   "withdrawConfirm": "Withdraw {version}?",
   "withdrawHint": "Updates and downloads go back to the previous release. Users who already updated aren't affected.",
   "publishedDone": "Published",
-  "withdrawnDone": "Withdrawn"
+  "withdrawnDone": "Withdrawn",
+  "searchPlaceholder": "Search version"
 }

@@ -12,7 +12,7 @@ import { defineJob, enqueue, startJobs, stopJobs } from "../src/core/jobs.ts"
 import { isPublicIp, safeFetch } from "../src/core/net-guard.ts"
 import { assertContract } from "../src/core/rpc.ts"
 import { getSetting } from "../src/core/settings.ts"
-import { admin, browser, prepare, signIn, staffWith } from "./helpers.ts"
+import { admin, browser, password, prepare, signIn, staffWith } from "./helpers.ts"
 
 beforeAll(prepare)
 const code = (promise: Promise<unknown>) =>
@@ -226,4 +226,27 @@ test("log summaries are masked", () => {
     nested: { apiKeys: "***" },
     ok: 1,
   })
+})
+
+test("list filters: staff by role and two-factor, the log by person, module and time", async () => {
+  const root = await signIn(admin.email)
+  const { id: roleId } = await root.api.admin.roles.create({
+    name: `Filter ${crypto.randomUUID()}`,
+    permissions: [],
+  })
+  const email = `${crypto.randomUUID()}@example.com`
+  const { id } = await root.api.admin.staff.create({ name: "Filtered", email, password, roleIds: [roleId] })
+  const staffList = root.api.admin.staff.list
+  expect((await staffList({ roleId })).items.map((s) => s.id)).toEqual([id])
+  expect((await staffList({ roleId, twoFactorEnabled: true })).total).toBe(0)
+  expect((await staffList({ isSuper: true })).items.every((s) => s.isSuper)).toBe(true)
+
+  const me = (await root.api.admin.system.me()).id
+  expect((await root.api.admin.audit.people()).some((p) => p.id === me)).toBe(true)
+  const logs = await root.api.admin.audit.list({ staffId: me, module: "roles" })
+  expect(logs.total).toBeGreaterThan(0)
+  expect(logs.items.every((l) => l.action.startsWith("roles."))).toBe(true)
+  expect((await root.api.admin.audit.list({ staffId: id })).total).toBe(0)
+  expect((await root.api.admin.audit.list({ to: new Date(0) })).total).toBe(0)
+  await expect(root.api.admin.audit.list({ module: "%" })).rejects.toMatchObject({ code: "BAD_REQUEST" })
 })

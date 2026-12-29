@@ -90,10 +90,25 @@
     "thisMonth": "本月"
   },
   "drop": {
-    "title": "把文件拖到这里，或点击选择",
+    "title": "点击选择文件，或拖到这里",
     "limit": "单个不超过 {size}",
-    "types": "{types}，不超过 {size}"
+    "types": "{types}，不超过 {size}",
+    "titleMany": "点击选择文件，也可以拖入或粘贴",
+    "release": "松开即可上传"
   },
   "expandSidebar": "展开侧边栏",
-  "collapseSidebar": "收起侧边栏"
+  "collapseSidebar": "收起侧边栏",
+  "uploadStatus": {
+    "waiting": "等待中",
+    "uploading": "上传中",
+    "done": "已上传",
+    "canceled": "已取消",
+    "failed": "上传失败"
+  },
+  "image": {
+    "choose": "点击、拖入或粘贴图片",
+    "broken": "图片无法显示",
+    "view": "查看大图",
+    "insert": "插入图片"
+  }
 }

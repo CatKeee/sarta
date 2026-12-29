@@ -11,5 +11,6 @@
     "running": "Running",
     "done": "Done",
     "failed": "Failed"
-  }
+  },
+  "searchPlaceholder": "Search job name"
 }

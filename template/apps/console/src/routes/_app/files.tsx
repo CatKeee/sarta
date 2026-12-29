@@ -1,41 +1,42 @@
 import type { ApiOutputs } from "@app/contract"
 import { admin, FileType } from "@app/contract/modules/files"
 import { errorCode } from "@app/contract/client"
-import { SimpleSelect, TextField } from "@app/ui/blocks/fields"
+import { TextField } from "@app/ui/blocks/fields"
 import { useForm } from "@app/ui/blocks/form"
 import { Badge } from "@app/ui/components/badge"
 import { Button } from "@app/ui/components/button"
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@app/ui/components/dialog"
 import { FieldDescription } from "@app/ui/components/field"
-import { Progress } from "@app/ui/components/progress"
 import { ToggleGroup, ToggleGroupItem } from "@app/ui/components/toggle-group"
 import { keepPreviousData, useMutation, useQuery } from "@tanstack/react-query"
 import { createFileRoute } from "@tanstack/react-router"
-import {
-  CheckIcon,
-  FileIcon,
-  FileTextIcon,
-  FilmIcon,
-  FolderIcon,
-  MusicIcon,
-  RotateCwIcon,
-  UploadIcon,
-  XIcon,
-} from "lucide-react"
+import { FolderIcon, UploadIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
 import { useTranslations } from "use-intl"
 import { z } from "zod"
-import { DataTable, FilterBar, ListAction, listSearch, SearchInput } from "@/components/data-table"
+import {
+  choiceFilter,
+  DataTable,
+  FilterBar,
+  ListAction,
+  listSearch,
+  periodFilter,
+  periodInput,
+  periodSearch,
+  SearchInput,
+} from "@/components/data-table"
 import { FormDialog, useConfirm } from "@/components/dialogs"
-import { Dropzone, useDrop } from "@/components/dropzone"
+import { Dropzone, useDrop, usePaste } from "@/components/dropzone"
+import { FileThumbnail } from "@/components/file-thumbnail"
 import { Page } from "@/components/page"
 import { RowMenu } from "@/components/row-menu"
+import { UploadRow } from "@/components/upload-row"
 import { api } from "@/lib/api"
 import { useFormat } from "@/lib/format"
 import { errorText } from "@/lib/i18n"
 import { useCan } from "@/lib/session"
-import { useUploads } from "@/lib/upload"
+import { canRetry, useUploads } from "@/lib/upload"
 
 const Visibility = z.enum(["public", "private"])
 export const Route = createFileRoute("/_app/files")({
@@ -43,6 +44,7 @@ export const Route = createFileRoute("/_app/files")({
     nav: { title: "files", group: "content", order: 50, icon: FolderIcon, permission: "file:read" },
   },
   validateSearch: listSearch.extend({
+    ...periodSearch,
     type: FileType.optional().catch(undefined),
     visibility: Visibility.optional().catch(undefined),
   }),
@@ -52,30 +54,6 @@ type FileRow = ApiOutputs["admin"]["files"]["list"]["items"][number]
 
 const isImage = (file: FileRow) => file.mime.startsWith("image/")
 
-function Thumbnail({ file }: { file: FileRow }) {
-  if (isImage(file))
-    return (
-      <img
-        src={file.url}
-        alt=""
-        loading="lazy"
-        className="size-9 shrink-0 rounded-md border bg-muted object-cover"
-      />
-    )
-  const Icon = file.mime.startsWith("video/")
-    ? FilmIcon
-    : file.mime.startsWith("audio/")
-      ? MusicIcon
-      : /pdf|text|document/.test(file.mime)
-        ? FileTextIcon
-        : FileIcon
-  return (
-    <span className="grid size-9 shrink-0 place-items-center rounded-md border bg-muted text-muted-foreground">
-      <Icon className="size-4" />
-    </span>
-  )
-}
-
 function FilesPage() {
   const t = useTranslations()
   const f = useFormat()
@@ -84,18 +62,42 @@ function FilesPage() {
   const search = Route.useSearch()
   const { page = 1, pageSize, q, type, visibility } = search
   const navigate = Route.useNavigate()
-  const filtered = !!q || !!type || !!visibility
   /** Any change of filter starts again from the first page */
   const filter = (next: Partial<typeof search>) =>
     void navigate({ search: (s) => ({ ...s, ...next, page: undefined }) })
+  const filters = [
+    choiceFilter(
+      t("files.type"),
+      type,
+      FileType.options.map((o) => ({ value: o, label: t(`files.types.${o}`) })),
+      (v) => filter({ type: v }),
+    ),
+    choiceFilter(
+      t("files.visibility"),
+      visibility,
+      Visibility.options.map((o) => ({ value: o, label: t(`files.${o}`) })),
+      (v) => filter({ visibility: v }),
+    ),
+    periodFilter(t("files.uploadedAt"), search, filter),
+  ]
+  const filtered = !!q || filters.some((f) => f.active)
   /** Files dropped on the page open the dialog with them already in the list */
   const [uploading, setUploading] = useState<File[]>()
   const [preview, setPreview] = useState<FileRow>()
   const [renaming, setRenaming] = useState<FileRow>()
-  const drop = useDrop(setUploading, !can("file:create") || !!uploading)
+  const receives = can("file:create") && !uploading
+  const drop = useDrop(setUploading, !receives)
+  usePaste(setUploading, !receives || !!preview || !!renaming)
   const query = useQuery(
     api.admin.files.list.queryOptions({
-      input: { page, pageSize, q, type, public: visibility && visibility === "public" },
+      input: {
+        page,
+        pageSize,
+        q,
+        type,
+        public: visibility && visibility === "public",
+        ...periodInput(search),
+      },
       placeholderData: keepPreviousData,
     }),
   )
@@ -130,38 +132,7 @@ function FilesPage() {
               onChange={(v) => filter({ q: v })}
             />
           }
-          filters={[
-            {
-              label: t("files.type"),
-              active: !!type,
-              control: (
-                <SimpleSelect
-                  aria-label={t("files.type")}
-                  value={type ?? "all"}
-                  onChange={(v) => filter({ type: v === "all" ? undefined : v })}
-                  options={[
-                    { value: "all" as const, label: `${t("files.type")}: ${t("common.all")}` },
-                    ...FileType.options.map((o) => ({ value: o, label: t(`files.types.${o}`) })),
-                  ]}
-                />
-              ),
-            },
-            {
-              label: t("files.visibility"),
-              active: !!visibility,
-              control: (
-                <SimpleSelect
-                  aria-label={t("files.visibility")}
-                  value={visibility ?? "all"}
-                  onChange={(v) => filter({ visibility: v === "all" ? undefined : v })}
-                  options={[
-                    { value: "all" as const, label: `${t("files.visibility")}: ${t("common.all")}` },
-                    ...Visibility.options.map((o) => ({ value: o, label: t(`files.${o}`) })),
-                  ]}
-                />
-              ),
-            },
-          ]}
+          filters={filters}
         />
         <DataTable
           query={query}
@@ -182,7 +153,7 @@ function FilesPage() {
                   onClick={() => setPreview(r)}
                   className="flex max-w-full items-center gap-3 rounded-md text-left font-medium outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 md:max-w-sm"
                 >
-                  <Thumbnail file={r} />
+                  <FileThumbnail mime={r.mime} src={isImage(r) ? r.url : undefined} />
                   <span className="truncate">{r.name}</span>
                 </button>
               ),
@@ -272,22 +243,25 @@ function FilesPage() {
 
 function UploadDialog({ initial, onClose }: { initial: File[]; onClose: () => void }) {
   const t = useTranslations()
-  const f = useFormat()
   const [visibility, setVisibility] = useState<z.output<typeof Visibility>>("private")
-  // Dropped files wait here, so visibility can be chosen before anything is sent
+  // Dropped and pasted files wait here, so visibility can be chosen before anything is sent
   const [picked, setPicked] = useState(initial)
   const uploads = useUploads()
+  const { items, busy } = uploads
   const start = (files: File[]) => {
     uploads.add(files, visibility === "public")
     setPicked([])
   }
-  const { busy } = uploads
+  usePaste((files) => setPicked((list) => [...list, ...files]))
   useEffect(() => {
     if (!busy) return
     const stop = (e: BeforeUnloadEvent) => e.preventDefault()
     window.addEventListener("beforeunload", stop)
     return () => window.removeEventListener("beforeunload", stop)
   }, [busy])
+  const done = items.filter((i) => i.status === "done")
+  const failed = items.filter((i) => i.status === "failed")
+  const listed = picked.length + items.length > 0
   return (
     // While files are being sent only the button closes it, so a stray click doesn't cancel them
     <Dialog open onOpenChange={(open) => !open && !busy && onClose()}>
@@ -310,62 +284,56 @@ function UploadDialog({ initial, onClose }: { initial: File[]; onClose: () => vo
           </ToggleGroup>
           <FieldDescription>{t(`files.${visibility}Hint`)}</FieldDescription>
         </div>
-        <Dropzone multiple onFiles={(files) => start([...picked, ...files])} />
-        {(picked.length > 0 || uploads.items.length > 0) && (
+        <Dropzone multiple compact={listed} onFiles={(files) => start([...picked, ...files])} />
+        {listed && (
           <ul className="max-h-72 divide-y overflow-y-auto rounded-lg border">
             {picked.map((file, i) => (
-              <li key={i} className="flex items-center gap-3 px-3 py-2 text-sm">
-                <span className="min-w-0 flex-1 truncate">{file.name}</span>
-                <span className="text-xs text-muted-foreground">{f.bytes(file.size)}</span>
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  aria-label={`${t("common.remove")} ${file.name}`}
-                  onClick={() => setPicked(picked.toSpliced(i, 1))}
-                >
-                  <XIcon />
-                </Button>
+              <li key={`${file.name}-${file.lastModified}-${i}`} className="px-3 py-2">
+                <UploadRow
+                  name={file.name}
+                  size={file.size}
+                  mime={file.type}
+                  file={file}
+                  onRemove={() => setPicked(picked.toSpliced(i, 1))}
+                />
               </li>
             ))}
-            {uploads.items.map((item) => {
-              const active = item.status === "waiting" || item.status === "uploading"
-              return (
-                <li key={item.key} className="flex items-center gap-3 px-3 py-2 text-sm">
-                  <div className="flex min-w-0 flex-1 flex-col gap-1">
-                    <span className="truncate">{item.file.name}</span>
-                    {item.status === "uploading" ? (
-                      <Progress value={item.progress * 100} aria-label={item.file.name} />
-                    ) : (
-                      <span
-                        className={
-                          item.status === "failed"
-                            ? "text-xs text-destructive"
-                            : "text-xs text-muted-foreground"
-                        }
-                      >
-                        {f.bytes(item.file.size)} ·{" "}
-                        {item.status === "failed" ? errorText(item.error!) : t(`files.queue.${item.status}`)}
-                      </span>
-                    )}
-                  </div>
-                  {item.status === "done" ? (
-                    <CheckIcon className="mr-1.5 size-4 text-success" />
-                  ) : (
-                    <Button
-                      variant="ghost"
-                      size="icon-sm"
-                      aria-label={`${t(active ? "common.cancel" : "common.retry")} ${item.file.name}`}
-                      onClick={() => (active ? uploads.cancel(item.key) : uploads.retry(item.key))}
-                    >
-                      {active ? <XIcon /> : <RotateCwIcon />}
-                    </Button>
-                  )}
-                </li>
-              )
-            })}
+            {items.map((item) => (
+              <li key={item.key} className="px-3 py-2">
+                <UploadRow
+                  name={item.file.name}
+                  size={item.file.size}
+                  mime={item.file.type}
+                  file={item.file}
+                  status={item.status}
+                  progress={item.progress}
+                  error={item.error}
+                  onRetry={() => uploads.retry(item.key)}
+                  onRemove={
+                    item.status === "done"
+                      ? undefined
+                      : () =>
+                          item.status === "waiting" || item.status === "uploading"
+                            ? uploads.cancel(item.key)
+                            : uploads.remove(item.key)
+                  }
+                />
+              </li>
+            ))}
           </ul>
         )}
-        <DialogFooter>
+        <DialogFooter className="sm:items-center">
+          {items.length > 0 && (
+            <p role="status" className="text-sm text-muted-foreground max-sm:order-last sm:mr-auto">
+              {t("files.progress", { done: done.length, total: items.length })}
+              {failed.length > 0 && ` · ${t("files.failed", { count: failed.length })}`}
+            </p>
+          )}
+          {failed.filter((i) => canRetry(i.error)).length > 1 && !busy && (
+            <Button variant="outline" onClick={uploads.retryFailed}>
+              {t("files.retryFailed")}
+            </Button>
+          )}
           {busy ? (
             <Button variant="outline" onClick={uploads.cancelAll}>
               {t("files.cancelAll")}
@@ -375,7 +343,9 @@ function UploadDialog({ initial, onClose }: { initial: File[]; onClose: () => vo
               {t("common.close")}
             </Button>
           )}
-          {picked.length > 0 && <Button onClick={() => start(picked)}>{t("common.upload")}</Button>}
+          {picked.length > 0 && (
+            <Button onClick={() => start(picked)}>{t("files.start", { count: picked.length })}</Button>
+          )}
         </DialogFooter>
       </DialogContent>
     </Dialog>

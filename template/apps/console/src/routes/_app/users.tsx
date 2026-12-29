@@ -4,19 +4,33 @@ import { createFileRoute } from "@tanstack/react-router"
 import { UsersIcon } from "lucide-react"
 import { toast } from "sonner"
 import { useTranslations } from "use-intl"
-import { DataTable, FilterBar, listSearch, SearchInput } from "@/components/data-table"
+import {
+  choiceFilter,
+  DataTable,
+  FilterBar,
+  listSearch,
+  periodFilter,
+  periodInput,
+  periodSearch,
+  SearchInput,
+} from "@/components/data-table"
 import { useConfirm } from "@/components/dialogs"
 import { Page } from "@/components/page"
 import { RowMenu } from "@/components/row-menu"
 import { api } from "@/lib/api"
 import { useFormat } from "@/lib/format"
 import { useCan } from "@/lib/session"
+import { z } from "zod"
 
 export const Route = createFileRoute("/_app/users")({
   staticData: {
     nav: { title: "users", group: "people", order: 0, icon: UsersIcon, permission: "user:read" },
   },
-  validateSearch: listSearch,
+  validateSearch: listSearch.extend({
+    ...periodSearch,
+    status: z.enum(["enabled", "disabled"]).optional().catch(undefined),
+    email: z.enum(["verified", "unverified"]).optional().catch(undefined),
+  }),
   component: UsersPage,
 })
 
@@ -25,11 +39,40 @@ function UsersPage() {
   const f = useFormat()
   const can = useCan()
   const confirm = useConfirm()
-  const { page = 1, pageSize, q } = Route.useSearch()
+  const search = Route.useSearch()
+  const { page = 1, pageSize, q, status, email } = search
   const navigate = Route.useNavigate()
-  const filtered = !!q
+  /** Any change of filter starts again from the first page */
+  const filter = (next: Partial<typeof search>) =>
+    void navigate({ search: (s) => ({ ...s, ...next, page: undefined }) })
+  const filters = [
+    choiceFilter(
+      t("common.status"),
+      status,
+      (["enabled", "disabled"] as const).map((s) => ({ value: s, label: t(`common.${s}`) })),
+      (v) => filter({ status: v }),
+    ),
+    choiceFilter(
+      t("common.email"),
+      email,
+      (["verified", "unverified"] as const).map((s) => ({ value: s, label: t(`users.${s}`) })),
+      (v) => filter({ email: v }),
+    ),
+    periodFilter(t("users.joinedAt"), search, filter),
+  ]
+  const filtered = !!q || filters.some((f) => f.active)
   const query = useQuery(
-    api.admin.users.list.queryOptions({ input: { page, pageSize, q }, placeholderData: keepPreviousData }),
+    api.admin.users.list.queryOptions({
+      input: {
+        page,
+        pageSize,
+        q,
+        disabled: status && status === "disabled",
+        emailVerified: email && email === "verified",
+        ...periodInput(search),
+      },
+      placeholderData: keepPreviousData,
+    }),
   )
   const setDisabled = useMutation(
     api.admin.users.setDisabled.mutationOptions({ onSuccess: () => toast.success(t("common.saved")) }),
@@ -44,9 +87,10 @@ function UsersPage() {
           <SearchInput
             value={q}
             placeholder={t("users.searchPlaceholder")}
-            onChange={(v) => void navigate({ search: { pageSize, q: v } })}
+            onChange={(v) => filter({ q: v })}
           />
         }
+        filters={filters}
       />
       <DataTable
         query={query}
@@ -73,7 +117,7 @@ function UsersPage() {
               </Badge>
             ),
           },
-          { key: "createdAt", header: t("common.createdAt"), cell: (r) => f.dateTime(r.createdAt) },
+          { key: "createdAt", header: t("users.joinedAt"), cell: (r) => f.dateTime(r.createdAt) },
           {
             key: "actions",
             className: "w-12 text-right",

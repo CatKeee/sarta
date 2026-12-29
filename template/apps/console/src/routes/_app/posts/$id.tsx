@@ -22,6 +22,7 @@ import { FormDialog } from "@/components/dialogs"
 import { SelectField, TextareaField, TextField } from "@app/ui/blocks/fields"
 import { ErrorState, Page, PageBody } from "@/components/page"
 import { ImageField } from "@/components/image-field"
+import { MarkdownField } from "@/components/markdown-field"
 import { api } from "@/lib/api"
 import { useForm } from "@app/ui/blocks/form"
 import { useCan } from "@/lib/session"
@@ -179,10 +180,11 @@ function Editor({ post }: { post?: Post }) {
                 error={errors.title}
                 onChange={(v) => set("title", v)}
               />
-              <TextareaField
+              <MarkdownField
                 label={t("posts.fields.content")}
                 hint={t("posts.contentHint")}
                 className="min-h-96 font-mono"
+                disabled={!editable}
                 value={values.content ?? ""}
                 error={errors.content}
                 onChange={(v) => set("content", v)}
@@ -239,6 +241,7 @@ function Editor({ post }: { post?: Post }) {
               <ImageField
                 label={t("posts.fields.cover")}
                 wide
+                disabled={!editable}
                 value={values.coverUrl ?? ""}
                 onChange={(v) => set("coverUrl", v || null)}
               />

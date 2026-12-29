@@ -13,10 +13,18 @@ import { appError, found } from "../../core/errors.ts"
 
 type Inputs = ApiInputs["admin"]["staff"]
 
-export async function listStaff(input: { page: number; pageSize: number; q?: string; disabled?: boolean }) {
+export async function listStaff(input: Inputs["list"] & { page: number; pageSize: number }) {
   const where = and(
     input.q ? or(contains(staff.name, input.q), contains(staff.email, input.q)) : undefined,
     input.disabled === undefined ? undefined : eq(staff.disabled, input.disabled),
+    input.twoFactorEnabled === undefined ? undefined : eq(staff.twoFactorEnabled, input.twoFactorEnabled),
+    input.isSuper === undefined ? undefined : eq(staff.isSuper, input.isSuper),
+    input.roleId
+      ? inArray(
+          staff.id,
+          db.select({ id: staffRoles.staffId }).from(staffRoles).where(eq(staffRoles.roleId, input.roleId)),
+        )
+      : undefined,
   )
   const page = await paginate(
     input,

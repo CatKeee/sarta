@@ -3,13 +3,14 @@ import path from "node:path"
 import { and, count, desc, eq, gte, sql, sum } from "drizzle-orm"
 import { cache } from "../../core/cache.ts"
 import { dashboardStats } from "../../core/dashboard.ts"
-import { contains, countRows, db, paginate } from "../../core/db/index.ts"
+import { contains, countRows, db, paginate, within } from "../../core/db/index.ts"
 import { dialect } from "../../core/db/columns.ts"
 import { auditLogs, files, jobs, staff } from "../../core/db/schema.ts"
 import { appError } from "../../core/errors.ts"
 import { hostInfo, hostMetrics, hostMetricsHistory } from "../../core/host-metrics.ts"
 import { os, staffOf } from "../../core/rpc.ts"
 import { storageDriver } from "../../core/storage.ts"
+import { newsSources, todayStats } from "../../core/workbench.ts"
 
 const { version } = JSON.parse(
   readFileSync(path.resolve(import.meta.dirname, "../../../../../package.json"), "utf8"),
@@ -32,6 +33,33 @@ dashboardStats.push(
     load: async () => (await db.select({ n: count() }).from(jobs).where(eq(jobs.status, "failed")))[0]!.n,
   },
 )
+
+const failed = eq(jobs.status, "failed")
+todayStats.push({
+  key: "failedJobs",
+  order: 40,
+  permission: "job:read",
+  load: async (from, to) =>
+    (
+      await db
+        .select({ n: count() })
+        .from(jobs)
+        .where(and(failed, within(jobs.finishedAt, { from, to })))
+    )[0]!.n,
+})
+newsSources.push({
+  kind: "jobFailed",
+  permission: "job:read",
+  load: async (since, limit) =>
+    (
+      await db
+        .select({ id: jobs.id, title: jobs.name, at: jobs.finishedAt })
+        .from(jobs)
+        .where(and(failed, gte(jobs.finishedAt, since)))
+        .orderBy(desc(jobs.finishedAt))
+        .limit(limit)
+    ).map((r) => ({ ...r, at: r.at! })),
+})
 
 const DAY = 86_400_000
 /** Console actions per day, the last 14 days */
@@ -88,6 +116,7 @@ export const handlers = {
     const where = and(
       input.status ? eq(jobs.status, input.status) : undefined,
       input.q ? contains(jobs.name, input.q) : undefined,
+      within(jobs.runAt, input),
     )
     return paginate(
       input,

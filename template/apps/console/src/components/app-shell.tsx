@@ -28,7 +28,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@app/ui/components/tool
 import { Link, useRouter, useRouterState } from "@tanstack/react-router"
 import type { LucideIcon } from "lucide-react"
 import { ChevronsUpDownIcon } from "lucide-react"
-import type { ReactNode } from "react"
+import { useEffect, type ReactNode } from "react"
 import { useTranslations } from "use-intl"
 import { auth } from "@/lib/auth"
 import { useCan, useMe, useSite } from "@/lib/session"
@@ -135,33 +135,36 @@ function AccountMenu() {
   )
 }
 
-/** Collapsed, there is only room for the logo: the toggle takes its place on hover and keyboard focus */
+/**
+ * Logo, name and toggle share one highlighted area. The toggle lies on top of the link instead of inside it,
+ * so pressing it never follows the link. Collapsed, there is only room for the logo: hovering it shows the toggle in its place.
+ */
 function Brand() {
   const t = useTranslations("common")
   const { name, logo, logoDark } = useSite()
-  const { open } = useSidebar()
+  const { open, setOpenMobile } = useSidebar()
   const label = t(open ? "collapseSidebar" : "expandSidebar")
   return (
-    <div className="group/brand relative flex items-center gap-1">
-      <SidebarMenu className="flex-1">
-        <SidebarMenuItem>
-          <SidebarMenuButton size="lg" render={<Link to="/" />}>
-            <SiteMark
-              name={name}
-              logo={logo}
-              logoDark={logoDark}
-              className="group-data-[collapsible=icon]:m-1 group-data-[collapsible=icon]:size-6 group-data-[collapsible=icon]:text-xs group-data-[collapsible=icon]:group-hover/brand:opacity-0 group-data-[collapsible=icon]:group-has-[[data-sidebar=trigger]:focus-visible]/brand:opacity-0"
-            />
-            <span className="truncate font-semibold">{name}</span>
-          </SidebarMenuButton>
-        </SidebarMenuItem>
-      </SidebarMenu>
+    <div className="group/brand relative">
+      <SidebarMenuButton
+        size="lg"
+        className="group-hover/brand:bg-sidebar-accent md:pr-11"
+        render={<Link to="/" onClick={() => setOpenMobile(false)} />}
+      >
+        <SiteMark
+          name={name}
+          logo={logo}
+          logoDark={logoDark}
+          className="group-data-[collapsible=icon]:m-1 group-data-[collapsible=icon]:size-6 group-data-[collapsible=icon]:text-xs group-data-[collapsible=icon]:group-hover/brand:opacity-0 group-data-[collapsible=icon]:group-has-[[data-sidebar=trigger]:focus-visible]/brand:opacity-0"
+        />
+        <span className="truncate font-semibold">{name}</span>
+      </SidebarMenuButton>
       <Tooltip>
         <TooltipTrigger
           render={
             <SidebarTrigger
               aria-label={label}
-              className="shrink-0 text-muted-foreground group-data-[collapsible=icon]:absolute group-data-[collapsible=icon]:inset-0 group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:opacity-0 group-data-[collapsible=icon]:group-hover/brand:opacity-100 group-data-[collapsible=icon]:focus-visible:opacity-100 max-md:hidden"
+              className="absolute inset-y-0 right-2 my-auto text-muted-foreground group-data-[collapsible=icon]:inset-0 group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:opacity-0 group-data-[collapsible=icon]:group-hover/brand:opacity-100 group-data-[collapsible=icon]:focus-visible:opacity-100 hover:bg-sidebar-foreground/10 max-md:hidden"
             />
           }
         />
@@ -172,6 +175,16 @@ function Brand() {
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
+  // A file dropped next to an upload area would otherwise replace the console with that file
+  useEffect(() => {
+    const stop = (e: DragEvent) => e.preventDefault()
+    window.addEventListener("dragover", stop)
+    window.addEventListener("drop", stop)
+    return () => {
+      window.removeEventListener("dragover", stop)
+      window.removeEventListener("drop", stop)
+    }
+  }, [])
   return (
     <SettingsDialogProvider>
       <SidebarProvider>

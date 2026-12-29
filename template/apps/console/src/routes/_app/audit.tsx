@@ -1,5 +1,4 @@
-import type { ApiOutputs } from "@app/contract"
-import { DateRangePicker } from "@app/ui/blocks/date-picker"
+import { permissionGroups, type ApiOutputs } from "@app/contract"
 import { Button } from "@app/ui/components/button"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@app/ui/components/dialog"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
@@ -7,10 +6,19 @@ import { createFileRoute } from "@tanstack/react-router"
 import { ScrollTextIcon } from "lucide-react"
 import { useState } from "react"
 import { useTranslations } from "use-intl"
-import { DataTable, FilterBar, listSearch, SearchInput } from "@/components/data-table"
+import {
+  choiceFilter,
+  DataTable,
+  FilterBar,
+  listSearch,
+  periodFilter,
+  periodInput,
+  periodSearch,
+  SearchInput,
+} from "@/components/data-table"
 import { Page } from "@/components/page"
 import { api } from "@/lib/api"
-import { endOfDay, startOfDay, toDay, useFormat } from "@/lib/format"
+import { useFormat } from "@/lib/format"
 import { z } from "zod"
 
 export const Route = createFileRoute("/_app/audit")({
@@ -18,28 +26,50 @@ export const Route = createFileRoute("/_app/audit")({
     nav: { title: "audit", group: "system", order: 20, icon: ScrollTextIcon, permission: "audit:read" },
   },
   validateSearch: listSearch.extend({
-    from: z.iso.date().optional().catch(undefined),
-    to: z.iso.date().optional().catch(undefined),
+    ...periodSearch,
+    staffId: z.string().optional().catch(undefined),
+    module: z.string().optional().catch(undefined),
   }),
   component: AuditPage,
 })
 type Log = ApiOutputs["admin"]["audit"]["list"]["items"][number]
 
 function AuditPage() {
+  const all = useTranslations()
   const t = useTranslations("audit")
   const f = useFormat()
   const search = Route.useSearch()
-  const { page = 1, pageSize, q, from, to } = search
+  const { page = 1, pageSize, q, staffId, module } = search
   const navigate = Route.useNavigate()
-  const range = from && to ? { from: startOfDay(from), to: endOfDay(to) } : undefined
-  const filtered = !!q || !!range
   /** Any change of filter starts again from the first page */
   const filter = (next: Partial<typeof search>) =>
     void navigate({ search: (s) => ({ ...s, ...next, page: undefined }) })
+  const people = useQuery(api.admin.audit.people.queryOptions())
+  const filters = [
+    choiceFilter(
+      t("who"),
+      staffId,
+      (people.data ?? []).map((p) => ({ value: p.id, label: p.name })),
+      (v) => filter({ staffId: v }),
+    ),
+    choiceFilter(
+      t("module"),
+      module,
+      // Actions start with the module's name. Reading isn't logged, so the log itself never appears in it
+      Object.keys(permissionGroups).flatMap((m) =>
+        m !== "audit" && all.has(`${m}.title` as never)
+          ? [{ value: m, label: all(`${m}.title` as never) as string }]
+          : [],
+      ),
+      (v) => filter({ module: v }),
+    ),
+    periodFilter(t("period"), search, filter),
+  ]
+  const filtered = !!q || filters.some((f) => f.active)
   const [open, setOpen] = useState<Log>()
   const query = useQuery(
     api.admin.audit.list.queryOptions({
-      input: { page, pageSize, q, ...range },
+      input: { page, pageSize, q, staffId, module, ...periodInput(search) },
       placeholderData: keepPreviousData,
     }),
   )
@@ -52,21 +82,7 @@ function AuditPage() {
         search={
           <SearchInput value={q} placeholder={t("searchPlaceholder")} onChange={(v) => filter({ q: v })} />
         }
-        filters={[
-          {
-            label: t("period"),
-            active: !!range,
-            control: (
-              <DateRangePicker
-                aria-label={t("period")}
-                placeholder={t("period")}
-                only="past"
-                value={range}
-                onChange={(r) => filter({ from: r && toDay(r.from), to: r && toDay(r.to) })}
-              />
-            ),
-          },
-        ]}
+        filters={filters}
       />
       <DataTable
         query={query}

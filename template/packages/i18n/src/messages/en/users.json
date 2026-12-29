@@ -5,5 +5,6 @@
   "unverified": "Unverified",
   "searchPlaceholder": "Search name or email",
   "disableConfirm": "Disable “{name}”?",
-  "disableHint": "The user will be signed out immediately and can't sign in again."
+  "disableHint": "The user will be signed out immediately and can't sign in again.",
+  "joinedAt": "Signed up"
 }

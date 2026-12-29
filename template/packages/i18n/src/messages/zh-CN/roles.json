@@ -5,5 +5,10 @@
   "edit": "编辑角色",
   "permissions": "权限",
   "members": "{count} 人",
-  "selected": "已选 {count} 项"
+  "selected": "已选 {count} 项",
+  "searchPlaceholder": "搜索名称或描述",
+  "assigned": {
+    "some": "已分配",
+    "none": "未分配"
+  }
 }

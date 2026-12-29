@@ -1,4 +1,5 @@
-import { SimpleSelect } from "@app/ui/blocks/fields"
+import { DateRangePicker } from "@app/ui/blocks/date-picker"
+import { SimpleSelect, type Option } from "@app/ui/blocks/fields"
 import { ScrollPane } from "@app/ui/blocks/scroll-pane"
 import { Badge } from "@app/ui/components/badge"
 import { Button } from "@app/ui/components/button"
@@ -14,6 +15,7 @@ import {
 import { Empty, EmptyHeader, EmptyTitle } from "@app/ui/components/empty"
 import { Input } from "@app/ui/components/input"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@app/ui/components/input-group"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@app/ui/components/select"
 import { Skeleton } from "@app/ui/components/skeleton"
 import { TableBody, TableCell, TableHead, TableHeader, TableRow } from "@app/ui/components/table"
 import { useIsMobile } from "@app/ui/hooks/use-mobile"
@@ -32,6 +34,7 @@ import {
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react"
 import { useTranslations } from "use-intl"
 import { z } from "zod"
+import { endOfDay, startOfDay, toDay } from "@/lib/format"
 import { ErrorState, PageFooter } from "./page.tsx"
 
 const pageSizes = [20, 50, 100]
@@ -41,6 +44,102 @@ export const listSearch = z.object({
   pageSize: z.literal(pageSizes).optional().catch(undefined),
   q: z.string().optional().catch(undefined),
 })
+/** Add to listSearch for a list with a periodFilter: listSearch.extend({ ...periodSearch }) */
+export const periodSearch = {
+  from: z.iso.date().optional().catch(undefined),
+  to: z.iso.date().optional().catch(undefined),
+}
+interface Days {
+  from?: string
+  to?: string
+}
+/** The days in the URL as moments for the API, or nothing */
+export const periodInput = ({ from, to }: Days) =>
+  from && to ? { from: startOfDay(from), to: endOfDay(to) } : {}
+
+/** One entry of a FilterBar. choiceFilter and periodFilter make the usual ones */
+export interface Filter {
+  label: string
+  /** It narrows the list right now. The phone layout shows how many do */
+  active: boolean
+  control: ReactNode
+}
+/** Pick one value; undefined means all */
+export const choiceFilter = <T extends string>(
+  label: string,
+  value: T | undefined,
+  options: Option<T>[],
+  onChange: (value: T | undefined) => void,
+): Filter => ({
+  label,
+  active: value !== undefined,
+  control: (
+    <Choice label={label} value={value} options={options} onChange={(v) => onChange(v as T | undefined)} />
+  ),
+})
+export const periodFilter = (
+  label: string,
+  days: Days,
+  onChange: (days: Days) => void,
+  /** Later days can be chosen as well */
+  future = false,
+): Filter => {
+  const { from, to } = periodInput(days)
+  return {
+    label,
+    active: !!from,
+    control: (
+      <DateRangePicker
+        aria-label={label}
+        placeholder={label}
+        only={future ? undefined : "past"}
+        value={from && to && { from, to }}
+        onChange={(r) => onChange({ from: r && toDay(r.from), to: r && toDay(r.to) })}
+      />
+    ),
+  }
+}
+
+const ALL = "*"
+/**
+ * Shows its name next to the value: several filters side by side would otherwise all just say "All".
+ * The drawer on phones has the name above it already
+ */
+function Choice({
+  label,
+  value = ALL,
+  options,
+  onChange,
+}: {
+  label: string
+  value?: string
+  options: Option<string>[]
+  onChange: (value: string | undefined) => void
+}) {
+  const items = [{ value: ALL, label: useTranslations("common")("all") }, ...options]
+  const text = items.find((o) => o.value === value)?.label ?? value
+  return (
+    <Select
+      items={items}
+      value={value}
+      onValueChange={(v) => onChange(v === ALL || v === null ? undefined : v)}
+    >
+      <SelectTrigger aria-label={`${label}: ${text}`} className="w-full md:w-fit md:max-w-60">
+        <SelectValue>
+          <span className="text-muted-foreground max-md:hidden">{label}</span>
+          <span className="truncate">{text}</span>
+        </SelectValue>
+      </SelectTrigger>
+      <SelectContent>
+        {items.map((o) => (
+          <SelectItem key={o.value} value={o.value}>
+            {o.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  )
+}
 
 export interface Paging {
   page?: number
@@ -73,8 +172,7 @@ export function FilterBar({
   query: ListQuery
   /** Always visible */
   search?: ReactNode
-  /** active: it narrows the list right now. The phone layout shows how many do */
-  filters?: { label: string; active: boolean; control: ReactNode }[]
+  filters?: Filter[]
   /** Something, including the search, narrows the list, so "Reset" makes sense */
   filtered?: boolean
   onReset?: () => void

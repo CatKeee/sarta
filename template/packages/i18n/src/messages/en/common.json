@@ -90,10 +90,25 @@
     "thisMonth": "This month"
   },
   "drop": {
-    "title": "Drop files here, or click to choose",
+    "title": "Click to choose a file, or drop it here",
     "limit": "Up to {size} each",
-    "types": "{types}, up to {size}"
+    "types": "{types}, up to {size}",
+    "titleMany": "Click to choose files, or drop or paste them here",
+    "release": "Let go to upload"
   },
   "expandSidebar": "Expand sidebar",
-  "collapseSidebar": "Collapse sidebar"
+  "collapseSidebar": "Collapse sidebar",
+  "uploadStatus": {
+    "waiting": "Waiting",
+    "uploading": "Uploading",
+    "done": "Uploaded",
+    "canceled": "Canceled",
+    "failed": "Upload failed"
+  },
+  "image": {
+    "choose": "Click, drop or paste a picture",
+    "broken": "This picture can't be shown",
+    "view": "View full size",
+    "insert": "Insert pictures"
+  }
 }

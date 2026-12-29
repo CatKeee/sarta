@@ -24,7 +24,14 @@ export const password = z.string().min(8).max(128)
 export const admin = {
   list: adminApi("staff:read")
     .route({ method: "GET", path: "/admin/staff" })
-    .input(listQuery.extend({ disabled: z.boolean().optional() }))
+    .input(
+      listQuery.extend({
+        disabled: z.boolean().optional(),
+        twoFactorEnabled: z.boolean().optional(),
+        roleId: z.string().optional(),
+        isSuper: z.boolean().optional(),
+      }),
+    )
     .output(listOutput(Staff)),
   create: adminApi("staff:create")
     .route({ method: "POST", path: "/admin/staff" })

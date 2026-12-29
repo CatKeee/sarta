@@ -8,7 +8,14 @@ import { KeyRoundIcon } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
 import { useTranslations } from "use-intl"
-import { DataTable, FilterBar, ListAction } from "@/components/data-table"
+import {
+  choiceFilter,
+  DataTable,
+  FilterBar,
+  ListAction,
+  listSearch,
+  SearchInput,
+} from "@/components/data-table"
 import { FormDialog, useConfirm } from "@/components/dialogs"
 import { TextField } from "@app/ui/blocks/fields"
 import { Page } from "@/components/page"
@@ -16,11 +23,15 @@ import { RowMenu } from "@/components/row-menu"
 import { api } from "@/lib/api"
 import { useForm } from "@app/ui/blocks/form"
 import { useCan, useMe } from "@/lib/session"
+import { z } from "zod"
 
 export const Route = createFileRoute("/_app/roles")({
   staticData: {
     nav: { title: "roles", group: "people", order: 20, icon: KeyRoundIcon, permission: "role:read" },
   },
+  validateSearch: listSearch
+    .pick({ q: true })
+    .extend({ members: z.enum(["some", "none"]).optional().catch(undefined) }),
   component: RolesPage,
 })
 type Role = ApiOutputs["admin"]["roles"]["list"][number]
@@ -30,8 +41,29 @@ function RolesPage() {
   const can = useCan()
   const confirm = useConfirm()
   const [editing, setEditing] = useState<Role | "new">()
+  const { q, members } = Route.useSearch()
+  const navigate = Route.useNavigate()
+  const filters = [
+    choiceFilter(
+      t("staff.title"),
+      members,
+      (["some", "none"] as const).map((v) => ({ value: v, label: t(`roles.assigned.${v}`) })),
+      (v) => void navigate({ search: (s) => ({ ...s, members: v }) }),
+    ),
+  ]
+  const filtered = !!q || filters.some((f) => f.active)
   const query = useQuery(
-    api.admin.roles.list.queryOptions({ select: (items) => ({ items, total: items.length }) }),
+    api.admin.roles.list.queryOptions({
+      // The list has no pages, so it can be filtered here
+      select: (all) => {
+        const items = all.filter(
+          (r) =>
+            (!q || `${r.name} ${r.description}`.toLowerCase().includes(q.toLowerCase())) &&
+            (!members || (members === "some") === r.staffCount > 0),
+        )
+        return { items, total: items.length }
+      },
+    }),
   ) as UseQueryResult<{ items: Role[]; total: number }>
   const remove = useMutation(
     api.admin.roles.remove.mutationOptions({ onSuccess: () => toast.success(t("common.deleted")) }),
@@ -43,9 +75,20 @@ function RolesPage() {
           can("role:create") && <ListAction onClick={() => setEditing("new")}>{t("roles.create")}</ListAction>
         }
         query={query}
+        filtered={filtered}
+        onReset={() => void navigate({ search: {} })}
+        search={
+          <SearchInput
+            value={q}
+            placeholder={t("roles.searchPlaceholder")}
+            onChange={(v) => void navigate({ search: (s) => ({ ...s, q: v }) })}
+          />
+        }
+        filters={filters}
       />
       <DataTable
         query={query}
+        filtered={filtered}
         columns={[
           {
             key: "name",

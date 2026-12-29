@@ -14,6 +14,9 @@ export interface UploadOptions {
 }
 
 const fail = (code: string) => Object.assign(new Error(code), { code })
+/** Sending the same file again can help. Not when the file itself is the problem */
+export const canRetry = (code?: string) =>
+  !["FILE_TOO_LARGE", "FILE_TYPE_NOT_ALLOWED", "FILE_EMPTY"].includes(code ?? "")
 export const uploadLimits = () => api.admin.files.limits.queryOptions({ staleTime: Infinity })
 
 // XMLHttpRequest because fetch can't report upload progress
@@ -48,7 +51,7 @@ export async function uploadFile(file: File, options: UploadOptions = {}): Promi
   if (accept && file.type && !accept.includes(mime)) throw fail("FILE_TYPE_NOT_ALLOWED")
   if (file.size > Math.min(maxMb ?? Infinity, limits.maxMb) * 1024 * 1024) throw fail("FILE_TOO_LARGE")
   // Nothing to store, and the API refuses it too
-  if (!file.size) throw fail("BAD_REQUEST")
+  if (!file.size) throw fail("FILE_EMPTY")
   signal?.throwIfAborted()
   if (limits.direct) {
     const { id, url } = await client.admin.files.createUpload({
@@ -76,6 +79,71 @@ export interface UploadItem {
   progress: number
   /** Error code when failed */
   error?: string
+}
+
+/** One file, for fields that hold a single one: choosing another replaces the one being sent. Leaving the page cancels it */
+export function useUpload({
+  purpose,
+  public: isPublic,
+  onUploaded,
+}: Pick<UploadOptions, "purpose" | "public"> & {
+  /** The file stays in `current` until this is finished */
+  onUploaded: (file: UploadedFile) => void | Promise<void>
+}) {
+  const [current, setCurrent] = useState<{ file: File; progress: number; error?: string }>()
+  const running = useRef<AbortController>(undefined)
+  const latest = useRef(onUploaded)
+  useEffect(() => {
+    latest.current = onUploaded
+  })
+  useEffect(() => () => running.current?.abort(), [])
+  const start = (file: File) => {
+    running.current?.abort()
+    const controller = new AbortController()
+    running.current = controller
+    const patch = (values: { progress?: number; error?: string }) => {
+      if (!controller.signal.aborted) setCurrent((c) => c && { ...c, ...values })
+    }
+    setCurrent({ file, progress: 0 })
+    uploadFile(file, {
+      purpose,
+      public: isPublic,
+      signal: controller.signal,
+      onProgress: (progress) => patch({ progress }),
+    })
+      .then(async (uploaded) => {
+        if (controller.signal.aborted) return
+        await latest.current(uploaded)
+        if (!controller.signal.aborted) setCurrent(undefined)
+        void queryClient.invalidateQueries({ queryKey: api.admin.files.key() })
+      })
+      .catch((error: unknown) => patch({ error: errorCode(error) }))
+  }
+  return {
+    current,
+    busy: !!current && !current.error,
+    start,
+    retry: () => current && start(current.file),
+    cancel: () => {
+      running.current?.abort()
+      setCurrent(undefined)
+    },
+  }
+}
+
+/** Address of a picture that hasn't been uploaded yet, to show it right away */
+export function useLocalImage(file?: File) {
+  const [url, setUrl] = useState<string>()
+  useEffect(() => {
+    if (!file?.type.startsWith("image/")) return
+    const next = URL.createObjectURL(file)
+    setUrl(next)
+    return () => {
+      URL.revokeObjectURL(next)
+      setUrl(undefined)
+    }
+  }, [file])
+  return url
 }
 
 /** Queue for several files: three at a time, each with its own progress, cancel and retry. Leaving the page cancels the rest */
@@ -148,5 +216,11 @@ export function useUploads(purpose?: UploadPurpose) {
       running.current.forEach((c) => c.abort())
     },
     retry: (key: string) => patch(key, { status: "waiting" }),
+    retryFailed: () =>
+      setItems((list) =>
+        list.map((i) => (i.status === "failed" && canRetry(i.error) ? { ...i, status: "waiting" } : i)),
+      ),
+    /** Takes finished and failed files off the list. What has been uploaded stays */
+    remove: (...keys: string[]) => setItems((list) => list.filter((i) => !keys.includes(i.key))),
   }
 }

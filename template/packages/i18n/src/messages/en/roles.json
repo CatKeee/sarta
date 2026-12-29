@@ -5,5 +5,10 @@
   "edit": "Edit role",
   "permissions": "Permissions",
   "members": "{count, plural, one {# person} other {# people}}",
-  "selected": "{count} selected"
+  "selected": "{count} selected",
+  "searchPlaceholder": "Search name or description",
+  "assigned": {
+    "some": "Assigned",
+    "none": "Not assigned"
+  }
 }

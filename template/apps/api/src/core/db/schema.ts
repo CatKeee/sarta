@@ -135,7 +135,7 @@ export const auditLogs = table(
   },
   (t) => [
     index("audit_logs_created_idx").on(t.createdAt),
-    // The workbench shows people their own latest actions
+    // For filtering by person
     index("audit_logs_staff_created_idx").on(t.staffId, t.createdAt),
   ],
 )

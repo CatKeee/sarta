@@ -24,13 +24,12 @@
     "audio": "Audio",
     "other": "Other"
   },
-  "dropHint": "You can also drop files anywhere on this page",
-  "queue": {
-    "waiting": "Waiting",
-    "done": "Uploaded",
-    "canceled": "Canceled"
-  },
   "cancelAll": "Cancel uploads",
   "preview": "Preview {name}",
-  "noPreview": "No preview for this type"
+  "noPreview": "No preview for this type",
+  "uploadedAt": "Uploaded",
+  "progress": "{done} of {total} uploaded",
+  "failed": "{count} failed",
+  "retryFailed": "Retry failed",
+  "start": "Upload {count, plural, one {# file} other {# files}}"
 }

@@ -14,7 +14,7 @@
     "category": "分类"
   },
   "slugHint": "小写字母、数字和连字符",
-  "contentHint": "支持 Markdown",
+  "contentHint": "支持 Markdown，可以直接粘贴或拖入图片",
   "status": {
     "draft": "草稿",
     "scheduled": "待发布",

@@ -8,5 +8,6 @@
   "detail": "Details",
   "searchPlaceholder": "Search person, action or target",
   "requestId": "Request ID",
-  "period": "Period"
+  "period": "Period",
+  "module": "Module"
 }

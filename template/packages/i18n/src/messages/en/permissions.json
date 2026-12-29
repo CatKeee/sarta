@@ -11,7 +11,8 @@
     "ai": "AI",
     "post": "Posts",
     "release": "Releases",
-    "dashboard": "Dashboard"
+    "dashboard": "Dashboard",
+    "announcement": "Announcements"
   },
   "actions": {
     "read": "View",

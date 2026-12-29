@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { adminApi, appApi, defineSettings, idInput, listOutput, listQuery, ok } from "../base.ts"
+import { adminApi, appApi, defineSettings, idInput, listOutput, listQuery, ok, period } from "../base.ts"
 
 export const permissions = ["user:read", "user:update"] as const
 
@@ -19,7 +19,13 @@ export const User = z.object({
 export const admin = {
   list: adminApi("user:read")
     .route({ method: "GET", path: "/admin/users" })
-    .input(listQuery.extend({ disabled: z.boolean().optional() }))
+    .input(
+      listQuery.extend({
+        ...period,
+        disabled: z.boolean().optional(),
+        emailVerified: z.boolean().optional(),
+      }),
+    )
     .output(listOutput(User)),
   /** Disabling ends all of the user's sessions at once */
   setDisabled: adminApi("user:update")

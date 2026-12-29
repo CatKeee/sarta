@@ -26,6 +26,7 @@
   "PERMISSION_ESCALATION": "不能授予你自己没有的权限",
   "ROLE_IN_USE": "仍有人员使用此角色，请先调整",
   "ROLE_NAME_TAKEN": "角色名称已存在",
+  "FILE_EMPTY": "文件是空的",
   "FILE_IN_USE": "文件正在使用中，不能删除",
   "FILE_TOO_LARGE": "文件超过大小限制",
   "MAIL_FAILED": "邮件发送失败，请检查邮件设置",
@@ -44,5 +45,6 @@
   "RELEASE_SIGNATURE_REQUIRED": "此类更新包必须填写签名",
   "DESKTOP_CODE_INVALID": "登录已过期，请在应用里重新登录",
   "FILE_TYPE_NOT_ALLOWED": "不支持这种文件类型",
-  "TODO_LIMIT": "待办已达上限，请先清理一些已完成的"
+  "TODO_LIMIT": "待办已达上限，请先清理一些已完成的",
+  "EVENT_LIMIT": "日程已满，请先删除一些旧的日程"
 }

@@ -1,7 +1,6 @@
 import { and, asc, count, desc, eq } from "drizzle-orm"
-import { db } from "../../core/db/index.ts"
-import { auditLogs, roles, staffRoles } from "../../core/db/schema.ts"
-import { staffTodos } from "./workbench.table.ts"
+import { db, within } from "../../core/db/index.ts"
+import { staffEvents, staffPreferences, staffTodos } from "./workbench.table.ts"
 
 /** Every query is limited to one person: staffId always comes from the session, never from the input */
 const own = (staffId: string, id: string) => and(eq(staffTodos.id, id), eq(staffTodos.staffId, staffId))
@@ -26,24 +25,38 @@ export const removeTodo = async (staffId: string, id: string) =>
 export const clearDone = (staffId: string) =>
   db.delete(staffTodos).where(and(eq(staffTodos.staffId, staffId), eq(staffTodos.done, true)))
 
-export const roleNames = async (staffId: string) =>
+type EventValues = Pick<typeof staffEvents.$inferSelect, "title" | "startsAt">
+const ownEvent = (staffId: string, id: string) =>
+  and(eq(staffEvents.id, id), eq(staffEvents.staffId, staffId))
+
+export const events = (staffId: string, period: { from: Date; to: Date }) =>
+  db
+    .select()
+    .from(staffEvents)
+    .where(and(eq(staffEvents.staffId, staffId), within(staffEvents.startsAt, period)))
+    .orderBy(asc(staffEvents.startsAt), staffEvents.id)
+export const countEvents = async (staffId: string) =>
+  (await db.select({ n: count() }).from(staffEvents).where(eq(staffEvents.staffId, staffId)))[0]!.n
+export const insertEvent = async (staffId: string, values: EventValues) =>
   (
     await db
-      .select({ name: roles.name })
-      .from(staffRoles)
-      .innerJoin(roles, eq(roles.id, staffRoles.roleId))
-      .where(eq(staffRoles.staffId, staffId))
-      .orderBy(roles.createdAt)
-  ).map((r) => r.name)
-export const recentActions = (staffId: string) =>
+      .insert(staffEvents)
+      .values({ staffId, ...values })
+      .returning()
+  )[0]!
+export const updateEvent = async (staffId: string, id: string, values: EventValues) =>
+  (await db.update(staffEvents).set(values).where(ownEvent(staffId, id)).returning())[0]
+export const removeEvent = async (staffId: string, id: string) =>
+  (await db.delete(staffEvents).where(ownEvent(staffId, id)).returning())[0]
+
+export const shortcuts = async (staffId: string) =>
+  (await db.select().from(staffPreferences).where(eq(staffPreferences.staffId, staffId)))[0]?.shortcuts ??
+  null
+export const saveShortcuts = (staffId: string, paths: string[]) =>
   db
-    .select({
-      id: auditLogs.id,
-      action: auditLogs.action,
-      target: auditLogs.target,
-      createdAt: auditLogs.createdAt,
+    .insert(staffPreferences)
+    .values({ staffId, shortcuts: paths })
+    .onConflictDoUpdate({
+      target: staffPreferences.staffId,
+      set: { shortcuts: paths, updatedAt: new Date() },
     })
-    .from(auditLogs)
-    .where(eq(auditLogs.staffId, staffId))
-    .orderBy(desc(auditLogs.createdAt))
-    .limit(8)

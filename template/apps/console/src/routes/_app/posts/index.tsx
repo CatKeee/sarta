@@ -1,25 +1,40 @@
 import { PostStatus } from "@app/contract/modules/posts"
-import { localeNames, type Locale } from "@app/i18n"
+import { localeNames, locales, type Locale } from "@app/i18n"
 import { Badge } from "@app/ui/components/badge"
 import { keepPreviousData, useMutation, useQuery } from "@tanstack/react-query"
 import { createFileRoute, Link } from "@tanstack/react-router"
 import { NewspaperIcon } from "lucide-react"
 import { toast } from "sonner"
 import { useTranslations } from "use-intl"
-import { DataTable, FilterBar, ListAction, listSearch, SearchInput } from "@/components/data-table"
+import {
+  choiceFilter,
+  DataTable,
+  FilterBar,
+  ListAction,
+  listSearch,
+  periodFilter,
+  periodInput,
+  periodSearch,
+  SearchInput,
+} from "@/components/data-table"
 import { useConfirm } from "@/components/dialogs"
-import { SimpleSelect } from "@app/ui/blocks/fields"
 import { Page } from "@/components/page"
 import { RowMenu } from "@/components/row-menu"
 import { api } from "@/lib/api"
 import { useFormat } from "@/lib/format"
 import { useCan } from "@/lib/session"
+import { z } from "zod"
 
 export const Route = createFileRoute("/_app/posts/")({
   staticData: {
     nav: { title: "posts", group: "content", order: 10, icon: NewspaperIcon, permission: "post:read" },
   },
-  validateSearch: listSearch.extend({ status: PostStatus.optional().catch(undefined) }),
+  validateSearch: listSearch.extend({
+    ...periodSearch,
+    status: PostStatus.optional().catch(undefined),
+    category: z.string().optional().catch(undefined),
+    locale: z.enum(locales).optional().catch(undefined),
+  }),
   component: PostsPage,
 })
 
@@ -29,15 +44,39 @@ function PostsPage() {
   const can = useCan()
   const confirm = useConfirm()
   const search = Route.useSearch()
-  const { page = 1, pageSize, q, status } = search
+  const { page = 1, pageSize, q, status, category, locale } = search
   const navigate = Route.useNavigate()
-  const filtered = !!q || !!status
   /** Any change of filter starts again from the first page */
   const filter = (next: Partial<typeof search>) =>
     void navigate({ search: (s) => ({ ...s, ...next, page: undefined }) })
+  const categories = useQuery(api.admin.posts.categories.queryOptions({ input: { locale } }))
+  const filters = [
+    choiceFilter(
+      t("common.status"),
+      status,
+      PostStatus.options.map((s) => ({ value: s, label: t(`posts.status.${s}`) })),
+      (v) => filter({ status: v }),
+    ),
+    choiceFilter(
+      t("posts.fields.category"),
+      category,
+      (categories.data ?? []).map(({ name }) => ({ value: name, label: name })),
+      (v) => filter({ category: v }),
+    ),
+    choiceFilter(
+      t("posts.fields.locale"),
+      locale,
+      locales.map((l) => ({ value: l, label: localeNames[l] })),
+      // Categories differ between languages
+      (v) => filter({ locale: v, category: undefined }),
+    ),
+    // Scheduled posts have a time in the future
+    periodFilter(t("posts.fields.publishedAt"), search, filter, true),
+  ]
+  const filtered = !!q || filters.some((f) => f.active)
   const query = useQuery(
     api.admin.posts.list.queryOptions({
-      input: { page, pageSize, q, status },
+      input: { page, pageSize, q, status, category, locale, ...periodInput(search) },
       placeholderData: keepPreviousData,
     }),
   )
@@ -70,23 +109,7 @@ function PostsPage() {
             onChange={(v) => filter({ q: v })}
           />
         }
-        filters={[
-          {
-            label: t("common.status"),
-            active: !!status,
-            control: (
-              <SimpleSelect
-                aria-label={t("common.status")}
-                value={status ?? "all"}
-                onChange={(v) => filter({ status: v === "all" ? undefined : v })}
-                options={[
-                  { value: "all" as const, label: `${t("common.status")}: ${t("common.all")}` },
-                  ...PostStatus.options.map((s) => ({ value: s, label: t(`posts.status.${s}`) })),
-                ]}
-              />
-            ),
-          },
-        ]}
+        filters={filters}
       />
       <DataTable
         query={query}

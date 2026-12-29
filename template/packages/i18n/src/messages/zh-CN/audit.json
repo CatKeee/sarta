@@ -8,5 +8,6 @@
   "detail": "详情",
   "searchPlaceholder": "搜索操作人、操作或对象",
   "requestId": "请求编号",
-  "period": "时间范围"
+  "period": "时间范围",
+  "module": "模块"
 }

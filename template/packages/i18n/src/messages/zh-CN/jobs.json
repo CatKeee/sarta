@@ -11,5 +11,6 @@
     "running": "执行中",
     "done": "已完成",
     "failed": "失败"
-  }
+  },
+  "searchPlaceholder": "搜索任务名称"
 }

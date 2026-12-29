@@ -44,6 +44,9 @@ test("categories come from the posts that use them", async () => {
   expect(await guest.categories({ locale: "zh-CN" })).toEqual([])
   expect((await guest.list({ locale: "en", category: "News" })).items.map((p) => p.slug)).toEqual(["news-1"])
   expect((await guest.list({ locale: "en", category: "Guides" })).total).toBe(0)
+  expect((await api.admin.posts.list({ category: "News" })).items.map((p) => p.id)).toEqual([news.id])
+  expect((await api.admin.posts.list({ category: "News", locale: "zh-CN" })).total).toBe(0)
+  expect((await api.admin.posts.list({ category: "News", to: new Date(0) })).total).toBe(0)
 })
 
 test("scheduled posts go live on time", async () => {

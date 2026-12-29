@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { adminApi, defineSettings, idInput, listOutput, listQuery, ok, publicApi } from "../base.ts"
+import { adminApi, defineSettings, idInput, listOutput, listQuery, ok, period, publicApi } from "../base.ts"
 
 /** Example module to model new ones on. You can leave it out when creating a project, or delete it at any time */
 export const permissions = ["post:read", "post:create", "post:update", "post:publish", "post:delete"] as const
@@ -59,7 +59,11 @@ export const admin = {
     .route({ method: "GET", path: "/admin/posts" })
     .input(
       listQuery.extend({
+        /** When it went live, or is due to */
+        ...period,
         status: PostStatus.optional(),
+        locale: z.string().optional(),
+        category: z.string().max(40).optional(),
         sort: z.enum(["createdAt", "publishedAt", "title"]).default("createdAt"),
         desc: z.boolean().default(true),
       }),

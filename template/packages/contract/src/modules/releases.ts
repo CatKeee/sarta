@@ -12,6 +12,8 @@ export const Arch = z.enum(["x64", "arm64", "universal"])
  */
 export const ArtifactKind = z.enum(["installer", "tauri", "sparkle", "squirrel"])
 
+export const ReleaseStatus = z.enum(["draft", "published", "withdrawn"])
+
 export const Artifact = z.object({
   id: z.string(),
   platform: Platform,
@@ -30,7 +32,7 @@ export const Release = z.object({
   version: z.string(),
   channel: Channel,
   notes: z.string(),
-  status: z.enum(["draft", "published", "withdrawn"]),
+  status: ReleaseStatus,
   /** Clients below this version must update. An empty string means no minimum */
   minVersion: z.string(),
   /** Rollout percentage, 1 to 100 */
@@ -49,7 +51,7 @@ const editable = z.object({
 export const admin = {
   list: adminApi("release:read")
     .route({ method: "GET", path: "/admin/releases" })
-    .input(listQuery.extend({ channel: Channel.optional() }))
+    .input(listQuery.extend({ channel: Channel.optional(), status: ReleaseStatus.optional() }))
     .output(listOutput(Release)),
   create: adminApi("release:write")
     .route({ method: "POST", path: "/admin/releases" })

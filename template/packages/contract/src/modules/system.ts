@@ -8,6 +8,7 @@ import {
   listOutput,
   listQuery,
   ok,
+  period,
   publicApi,
   // #if web
   webUrl,
@@ -198,7 +199,7 @@ export const admin = {
     .output(z.object({ host: z.string(), points: z.array(HostMetricsPoint) })),
   jobs: adminApi("job:read")
     .route({ method: "GET", path: "/admin/jobs" })
-    .input(listQuery.extend({ status: Job.shape.status.optional() }))
+    .input(listQuery.extend({ ...period, status: Job.shape.status.optional() }))
     .output(listOutput(Job)),
   retryJob: adminApi("job:retry")
     .route({ method: "POST", path: "/admin/jobs/{id}/retry" })

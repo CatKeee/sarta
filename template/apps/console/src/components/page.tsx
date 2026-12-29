@@ -33,6 +33,7 @@ export function Page<T extends string>({
   actions,
   back,
   tabs,
+  headless,
   children,
 }: {
   title: string
@@ -44,6 +45,8 @@ export function Page<T extends string>({
   back?: LinkProps["to"]
   /** Keep the current tab in ?tab= */
   tabs?: PageTabsProps<T>
+  /** No visible header on wide screens, for a page that introduces itself. Phones still need it for the menu button */
+  headless?: boolean
   children: ReactNode
 }) {
   const t = useTranslations("common")
@@ -52,7 +55,7 @@ export function Page<T extends string>({
     document.title = `${title} · ${name}`
   }, [title, name])
   const header = (
-    <header className="shrink-0 border-b">
+    <header className={cn("shrink-0 border-b", headless && "md:sr-only")}>
       <div
         className={cn(
           "flex flex-wrap items-center gap-x-4 gap-y-2 px-4",

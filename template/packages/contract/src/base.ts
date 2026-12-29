@@ -32,6 +32,9 @@ export const listQuery = z.object({
   q: z.string().trim().max(100).optional(),
 })
 
+/** Add to a list's input to filter by time: listQuery.extend({ ...period }). Both ends are included */
+export const period = { from: z.date().optional(), to: z.date().optional() }
+
 export const listOutput = <T extends z.ZodType>(item: T) => z.object({ items: z.array(item), total: z.int() })
 
 export const idInput = z.object({ id: z.string().min(1) })

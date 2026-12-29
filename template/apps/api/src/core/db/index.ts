@@ -1,5 +1,5 @@
 import path from "node:path"
-import { count, sql, type AnyColumn, type SQL } from "drizzle-orm"
+import { and, count, gte, lte, sql, type AnyColumn, type SQL } from "drizzle-orm"
 import { dialect } from "./columns.ts"
 import * as d from "./driver.ts"
 
@@ -13,6 +13,10 @@ export type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0]
 /** Case-insensitive "contains" that behaves the same on both databases; % and _ are matched literally */
 export const contains = (column: AnyColumn, text: string): SQL =>
   sql`lower(${column}) like ${`%${text.toLowerCase().replace(/[\\%_]/g, "\\$&")}%`} escape '\\'`
+
+/** The period filter of a list. Both ends are included; without either it matches everything */
+export const within = (column: AnyColumn, { from, to }: { from?: Date; to?: Date }) =>
+  and(from ? gte(column, from) : undefined, to ? lte(column, to) : undefined)
 
 /** Paginated query: fetches the page and the total in parallel */
 export async function paginate<T>(

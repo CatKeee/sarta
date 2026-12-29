@@ -22,6 +22,13 @@
       "when": 1798515161213,
       "tag": "0002_workbench-and-categories",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1798517154255,
+      "tag": "0003_announcements-and-schedule",
+      "breakpoints": true
     }
   ]
 }

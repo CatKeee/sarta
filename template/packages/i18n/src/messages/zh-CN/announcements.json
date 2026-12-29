@@ -1,0 +1,21 @@
+{
+  "title": "公告",
+  "description": "显示在所有后台人员的工作台上，网站访客看不到。",
+  "create": "发布公告",
+  "edit": "编辑公告",
+  "searchPlaceholder": "搜索标题或内容",
+  "fields": {
+    "title": "标题",
+    "content": "内容",
+    "author": "发布人",
+    "publishedAt": "发布时间"
+  },
+  "pinned": "置顶",
+  "notPinned": "未置顶",
+  "pin": "置顶",
+  "pinHint": "置顶的公告始终排在最前面",
+  "latest": "发给所有后台人员的通知",
+  "manage": "管理",
+  "empty": "暂无公告",
+  "unread": "未读"
+}

@@ -5,8 +5,16 @@ import { createFileRoute } from "@tanstack/react-router"
 import { ListChecksIcon } from "lucide-react"
 import { toast } from "sonner"
 import { useTranslations } from "use-intl"
-import { DataTable, FilterBar, listSearch } from "@/components/data-table"
-import { SimpleSelect } from "@app/ui/blocks/fields"
+import {
+  choiceFilter,
+  DataTable,
+  FilterBar,
+  listSearch,
+  periodFilter,
+  periodInput,
+  periodSearch,
+  SearchInput,
+} from "@/components/data-table"
 import { Page } from "@/components/page"
 import { RowMenu } from "@/components/row-menu"
 import { api } from "@/lib/api"
@@ -18,7 +26,7 @@ export const Route = createFileRoute("/_app/jobs")({
   staticData: {
     nav: { title: "jobs", group: "system", order: 30, icon: ListChecksIcon, permission: "job:read" },
   },
-  validateSearch: listSearch.extend({ status: Status.optional().catch(undefined) }),
+  validateSearch: listSearch.extend({ ...periodSearch, status: Status.optional().catch(undefined) }),
   component: JobsPage,
 })
 
@@ -27,15 +35,25 @@ function JobsPage() {
   const f = useFormat()
   const can = useCan()
   const search = Route.useSearch()
-  const { page = 1, pageSize, status } = search
+  const { page = 1, pageSize, q, status } = search
   const navigate = Route.useNavigate()
-  const filtered = !!status
   /** Any change of filter starts again from the first page */
   const filter = (next: Partial<typeof search>) =>
     void navigate({ search: (s) => ({ ...s, ...next, page: undefined }) })
+  const filters = [
+    choiceFilter(
+      t("common.status"),
+      status,
+      Status.options.map((s) => ({ value: s, label: t(`jobs.status.${s}`) })),
+      (v) => filter({ status: v }),
+    ),
+    // Queued jobs run in the future
+    periodFilter(t("jobs.runAt"), search, filter, true),
+  ]
+  const filtered = !!q || filters.some((f) => f.active)
   const query = useQuery(
     api.admin.system.jobs.queryOptions({
-      input: { page, pageSize, status },
+      input: { page, pageSize, q, status, ...periodInput(search) },
       placeholderData: keepPreviousData,
       refetchInterval: 5000,
     }),
@@ -49,23 +67,14 @@ function JobsPage() {
         query={query}
         filtered={filtered}
         onReset={() => void navigate({ search: { pageSize } })}
-        filters={[
-          {
-            label: t("common.status"),
-            active: !!status,
-            control: (
-              <SimpleSelect
-                aria-label={t("common.status")}
-                value={status ?? "all"}
-                onChange={(v) => filter({ status: v === "all" ? undefined : v })}
-                options={[
-                  { value: "all" as const, label: `${t("common.status")}: ${t("common.all")}` },
-                  ...Status.options.map((s) => ({ value: s, label: t(`jobs.status.${s}`) })),
-                ]}
-              />
-            ),
-          },
-        ]}
+        search={
+          <SearchInput
+            value={q}
+            placeholder={t("jobs.searchPlaceholder")}
+            onChange={(v) => filter({ q: v })}
+          />
+        }
+        filters={filters}
       />
       <DataTable
         query={query}

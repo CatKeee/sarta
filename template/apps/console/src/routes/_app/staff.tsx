@@ -10,7 +10,14 @@ import { useState } from "react"
 import { toast } from "sonner"
 import { useTranslations } from "use-intl"
 import { z } from "zod"
-import { DataTable, FilterBar, ListAction, listSearch, SearchInput } from "@/components/data-table"
+import {
+  choiceFilter,
+  DataTable,
+  FilterBar,
+  ListAction,
+  listSearch,
+  SearchInput,
+} from "@/components/data-table"
 import { FormDialog, useConfirm } from "@/components/dialogs"
 import { PasswordField, SwitchField, TextField } from "@app/ui/blocks/fields"
 import { Page } from "@/components/page"
@@ -24,10 +31,17 @@ export const Route = createFileRoute("/_app/staff")({
   staticData: {
     nav: { title: "staff", group: "people", order: 10, icon: ShieldUserIcon, permission: "staff:read" },
   },
-  validateSearch: listSearch,
+  validateSearch: listSearch.extend({
+    /** A role's ID, or SUPER */
+    role: z.string().optional().catch(undefined),
+    status: z.enum(["enabled", "disabled"]).optional().catch(undefined),
+    twoFactor: z.enum(["on", "off"]).optional().catch(undefined),
+  }),
   component: StaffPage,
 })
 type Staff = ApiOutputs["admin"]["staff"]["list"]["items"][number]
+/** Being a super admin isn't a role, but people look for it there */
+const SUPER = "super"
 
 function StaffPage() {
   const t = useTranslations()
@@ -35,12 +49,50 @@ function StaffPage() {
   const can = useCan()
   const me = useMe()
   const confirm = useConfirm()
-  const { page = 1, pageSize, q } = Route.useSearch()
+  const search = Route.useSearch()
+  const { page = 1, pageSize, q, role, status, twoFactor } = search
   const navigate = Route.useNavigate()
-  const filtered = !!q
+  /** Any change of filter starts again from the first page */
+  const filter = (next: Partial<typeof search>) =>
+    void navigate({ search: (s) => ({ ...s, ...next, page: undefined }) })
+  const roles = useQuery(api.admin.roles.list.queryOptions({ enabled: can("role:read") }))
+  const filters = [
+    choiceFilter(
+      t("staff.roles"),
+      role,
+      [
+        { value: SUPER, label: t("staff.super") },
+        ...(roles.data ?? []).map((r) => ({ value: r.id, label: r.name })),
+      ],
+      (v) => filter({ role: v }),
+    ),
+    choiceFilter(
+      t("common.status"),
+      status,
+      (["enabled", "disabled"] as const).map((s) => ({ value: s, label: t(`common.${s}`) })),
+      (v) => filter({ status: v }),
+    ),
+    choiceFilter(
+      t("staff.twoFactor"),
+      twoFactor,
+      (["on", "off"] as const).map((s) => ({ value: s, label: t(`staff.${s}`) })),
+      (v) => filter({ twoFactor: v }),
+    ),
+  ]
+  const filtered = !!q || filters.some((f) => f.active)
   const [dialog, setDialog] = useState<{ type: "create" } | { type: "edit" | "password"; row: Staff }>()
   const query = useQuery(
-    api.admin.staff.list.queryOptions({ input: { page, pageSize, q }, placeholderData: keepPreviousData }),
+    api.admin.staff.list.queryOptions({
+      input: {
+        page,
+        pageSize,
+        q,
+        disabled: status && status === "disabled",
+        twoFactorEnabled: twoFactor && twoFactor === "on",
+        ...(role === SUPER ? { isSuper: true } : { roleId: role }),
+      },
+      placeholderData: keepPreviousData,
+    }),
   )
   const update = useMutation(
     api.admin.staff.update.mutationOptions({ onSuccess: () => toast.success(t("common.saved")) }),
@@ -64,9 +116,10 @@ function StaffPage() {
           <SearchInput
             value={q}
             placeholder={t("staff.searchPlaceholder")}
-            onChange={(v) => void navigate({ search: { pageSize, q: v } })}
+            onChange={(v) => filter({ q: v })}
           />
         }
+        filters={filters}
       />
       <DataTable
         query={query}

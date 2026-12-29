@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { AUTHENTICATED, adminApi, idInput, listOutput, listQuery, ok } from "../base.ts"
+import { AUTHENTICATED, adminApi, idInput, listOutput, listQuery, ok, period } from "../base.ts"
 
 export const permissions = ["file:read", "file:create", "file:update", "file:delete"] as const
 
@@ -53,7 +53,7 @@ export type UploadedFile = z.output<typeof UploadedFile>
 export const admin = {
   list: adminApi("file:read")
     .route({ method: "GET", path: "/admin/files" })
-    .input(listQuery.extend({ type: FileType.optional(), public: z.boolean().optional() }))
+    .input(listQuery.extend({ ...period, type: FileType.optional(), public: z.boolean().optional() }))
     .output(listOutput(FileItem)),
   /** What the upload controls need to know. direct: send files to the bucket with createUpload */
   limits: adminApi(AUTHENTICATED)
