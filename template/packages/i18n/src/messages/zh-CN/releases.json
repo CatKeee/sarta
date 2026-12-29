@@ -1,6 +1,7 @@
 {
   "title": "版本管理",
   "description": "发布桌面端安装包和自动更新。",
+  "purpose": "发布桌面端安装包和更新",
   "create": "新建版本",
   "edit": "编辑版本",
   "version": "版本号",

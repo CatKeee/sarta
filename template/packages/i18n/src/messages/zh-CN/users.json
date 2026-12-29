@@ -1,6 +1,7 @@
 {
   "title": "用户",
   "description": "在前台注册的用户。",
+  "purpose": "查看和管理前台注册的用户",
   "verified": "已验证",
   "unverified": "未验证",
   "searchPlaceholder": "搜索姓名或邮箱",

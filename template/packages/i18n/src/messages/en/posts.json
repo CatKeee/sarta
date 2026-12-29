@@ -1,6 +1,7 @@
 {
   "title": "Posts",
   "description": "Example module. Build new modules like this one.",
+  "purpose": "Write, schedule and publish blog posts",
   "create": "New post",
   "edit": "Edit post",
   "fields": {

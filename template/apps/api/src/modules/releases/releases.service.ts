@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto"
-import { and, count, desc, eq, gte, inArray, sql } from "drizzle-orm"
+import { and, count, desc, eq, inArray, sql } from "drizzle-orm"
 import semver from "semver"
 import type { ApiInputs } from "@app/contract"
 import { contains, countRows, db, paginate } from "../../core/db/index.ts"
@@ -60,16 +60,6 @@ export async function listReleases(input: {
   )
   return { ...page, items: await withArtifacts(page.items) }
 }
-
-export const publishedSince = async (since: Date, limit: number) =>
-  (
-    await db
-      .select({ id: releases.id, title: releases.version, at: releases.publishedAt })
-      .from(releases)
-      .where(and(eq(releases.status, "published"), gte(releases.publishedAt, since)))
-      .orderBy(desc(releases.publishedAt))
-      .limit(limit)
-  ).map((r) => ({ ...r, at: r.at! }))
 
 const getRelease = async (id: string) =>
   found((await db.select().from(releases).where(eq(releases.id, id)))[0])

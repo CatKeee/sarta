@@ -1,6 +1,7 @@
 {
   "title": "角色权限",
   "description": "把一组权限命名为角色，再分配给人员。",
+  "purpose": "决定每种角色能做什么",
   "create": "新建角色",
   "edit": "编辑角色",
   "permissions": "权限",

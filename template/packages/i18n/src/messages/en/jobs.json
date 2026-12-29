@@ -1,6 +1,7 @@
 {
   "title": "Jobs",
   "description": "Background and scheduled jobs.",
+  "purpose": "Background jobs, with retry for failed ones",
   "job": "Job",
   "attempts": "Attempts",
   "runAt": "Runs at",

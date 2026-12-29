@@ -1,6 +1,7 @@
 {
   "title": "Audit log",
   "description": "Every change made in the console. Passwords and keys are masked.",
+  "purpose": "Who changed what, and when",
   "who": "Person",
   "action": "Action",
   "target": "Target",

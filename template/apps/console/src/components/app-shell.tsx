@@ -32,6 +32,7 @@ import { useEffect, type ReactNode } from "react"
 import { useTranslations } from "use-intl"
 import { auth } from "@/lib/auth"
 import { useCan, useMe, useSite } from "@/lib/session"
+import { addVisit } from "@/lib/visits"
 import { SettingsDialogProvider, useSettingsDialog } from "./settings-dialog/index.tsx"
 
 /** Menu items live in their own route files (staticData.nav) and are collected automatically; there is no central menu file */
@@ -42,6 +43,13 @@ export interface NavItem {
   order: number
   icon: LucideIcon
   permission?: Permission
+  /** The page's main button, offered on the workbench too. Its text is <title>.<label> */
+  action?: {
+    label: "create" | "upload"
+    permission: Permission
+    /** Left out: this page with ?create=true, see useCreateLink */
+    to?: string
+  }
 }
 declare module "@tanstack/react-router" {
   interface StaticDataRouteOption {
@@ -50,21 +58,40 @@ declare module "@tanstack/react-router" {
 }
 const groups: NavItem["group"][] = ["overview", "content", "people", "system"]
 
-/** Every menu page the signed-in person may open */
-export function useNavItems() {
-  const router = useRouter()
-  const can = useCan()
-  return Object.values(
+const menuPages = (router: ReturnType<typeof useRouter>) =>
+  Object.values(
     router.routesById as unknown as Record<
       string,
       { fullPath: string; options: { staticData?: { nav?: NavItem } } }
     >,
+  ).flatMap(({ fullPath, options }) =>
+    options.staticData?.nav ? [{ ...options.staticData.nav, to: fullPath.replace(/(.)\/$/, "$1") }] : [],
   )
-    .flatMap(({ fullPath, options }) =>
-      options.staticData?.nav ? [{ ...options.staticData.nav, to: fullPath.replace(/(.)\/$/, "$1") }] : [],
-    )
+/** /posts/new belongs to the menu page /posts */
+const belongsTo = (to: string, pathname: string) =>
+  pathname === to || (to !== "/" && pathname.startsWith(`${to}/`))
+
+/** Every menu page the signed-in person may open */
+export function useNavItems() {
+  const router = useRouter()
+  const can = useCan()
+  return menuPages(router)
     .filter((item) => can(item.permission))
     .sort((a, b) => groups.indexOf(a.group) - groups.indexOf(b.group) || a.order - b.order)
+}
+
+/** Moving around within a page, or refreshing it, isn't another visit */
+function useCountVisits() {
+  const router = useRouter()
+  const { id } = useMe()
+  useEffect(() => {
+    const pages = menuPages(router).filter(({ to }) => to !== "/")
+    const pageAt = (pathname: string) => pages.find(({ to }) => belongsTo(to, pathname))?.to
+    return router.subscribe("onResolved", ({ fromLocation, toLocation }) => {
+      const page = pageAt(toLocation.pathname)
+      if (page && fromLocation && page !== pageAt(fromLocation.pathname)) addVisit(id, page)
+    })
+  }, [router, id])
 }
 
 function Navigation() {
@@ -81,7 +108,7 @@ function Navigation() {
         <SidebarGroupContent>
           <SidebarMenu>
             {visible.map(({ to, title, icon: Icon }) => {
-              const active = to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`)
+              const active = belongsTo(to, pathname)
               const label = t(`${title}.title`)
               return (
                 <SidebarMenuItem key={to}>
@@ -175,6 +202,7 @@ function Brand() {
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
+  useCountVisits()
   // A file dropped next to an upload area would otherwise replace the console with that file
   useEffect(() => {
     const stop = (e: DragEvent) => e.preventDefault()

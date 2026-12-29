@@ -1,70 +1,29 @@
 {
   "title": "Workbench",
   "greeting": {
-    "night": "It's late, {name}",
     "morning": "Good morning, {name}",
-    "noon": "Good afternoon, {name}",
     "afternoon": "Good afternoon, {name}",
     "evening": "Good evening, {name}"
   },
-  "openTodos": "{count, plural, one {# open to-do} other {# open to-dos}}",
-  "noTodos": "no open to-dos",
-  "eventsToday": "{count, plural, one {# event today} other {# events today}}",
-  "protect": "Turn on two-factor authentication",
-  "protectHint": "Your account is only protected by a password right now",
-  "today": {
-    "newUsers": "New users today",
-    "publishedPosts": "Posts published today",
-    "uploadedFiles": "Files uploaded today",
-    "failedJobs": "Failed jobs today"
-  },
-  "change": "{change, number, ::sign-always} from this time yesterday",
-  "noChange": "Same as this time yesterday",
-  "shortcuts": {
-    "title": "Shortcuts",
-    "description": "The pages you use most",
-    "edit": "Choose shortcuts",
-    "limit": "Up to {max} pages",
-    "empty": "No shortcuts yet. Choose some at the top right."
-  },
-  "news": {
-    "title": "What's new",
-    "description": "The last 7 days",
-    "empty": "Nothing new in the last 7 days",
-    "kinds": {
-      "jobFailed": "Job {title} failed",
-      "userJoined": "{title} signed up",
-      "postPublished": "Published “{title}”",
-      "releasePublished": "Released version {title}"
-    }
-  },
+  "actions": "Quick actions",
+  "frequent": "Used most",
+  "noPages": "Your role doesn't open any pages yet. Ask an administrator for access.",
   "todos": {
     "title": "My to-dos",
-    "placeholder": "What needs doing?",
-    "add": "Add a to-do",
-    "save": "Add",
+    "placeholder": "Add a to-do and press Enter",
+    "add": "Add",
+    "empty": "Nothing to do. Only you can see this list.",
     "clearDone": "Clear finished",
     "rename": "Edit",
-    "remove": "Delete {title}",
-    "tabs": {
-      "all": "All ({count})",
-      "open": "Open ({count})",
-      "done": "Done ({count})"
-    },
-    "empty": {
-      "all": "No to-dos yet. Only you can see this list.",
-      "open": "All done",
-      "done": "Nothing finished yet"
-    }
+    "remove": "Delete {title}"
   },
-  "schedule": {
-    "title": "Schedule",
-    "description": "Pick a day. Only you can see it",
-    "add": "Add an event",
-    "edit": "Edit event",
-    "remove": "Delete {title}",
-    "empty": "Nothing planned",
-    "what": "What",
-    "when": "When"
+  "account": {
+    "title": "My account",
+    "password": "Change password",
+    "twoFactor": "Two-factor authentication",
+    "on": "On",
+    "off": "Off",
+    "language": "Language",
+    "appearance": "Appearance"
   }
 }

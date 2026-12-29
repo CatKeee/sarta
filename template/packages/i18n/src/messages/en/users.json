@@ -1,6 +1,7 @@
 {
   "title": "Users",
   "description": "People who signed up on the website.",
+  "purpose": "People who signed up on the website",
   "verified": "Verified",
   "unverified": "Unverified",
   "searchPlaceholder": "Search name or email",

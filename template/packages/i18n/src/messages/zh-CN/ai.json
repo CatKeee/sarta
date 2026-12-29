@@ -1,6 +1,7 @@
 {
   "title": "AI",
   "description": "配置厂商和别名。业务代码只使用别名，换模型不用改代码。",
+  "purpose": "配置厂商和模型，在线调试",
   "tabs": {
     "config": "配置",
     "playground": "调试台"

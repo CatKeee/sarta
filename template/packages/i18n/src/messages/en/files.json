@@ -1,6 +1,7 @@
 {
   "title": "Files",
   "description": "Anyone with the link can open public files. Private files need console access.",
+  "purpose": "Upload files and share their links",
   "size": "Size",
   "type": "Type",
   "visibility": "Visibility",

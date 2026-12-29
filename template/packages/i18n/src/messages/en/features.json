@@ -8,7 +8,7 @@
       "items": {
         "workbench": {
           "title": "Workbench",
-          "body": "Everyone starts on a page with their own shortcuts, to-dos and recent actions."
+          "body": "Everyone starts on a page with the actions they may use, the pages they open most and their own to-dos."
         },
         "roles": {
           "title": "Roles and permissions",

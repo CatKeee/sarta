@@ -31,6 +31,7 @@ import {
   SearchIcon,
   SlidersHorizontalIcon,
 } from "lucide-react"
+import { useNavigate, useSearch } from "@tanstack/react-router"
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react"
 import { useTranslations } from "use-intl"
 import { z } from "zod"
@@ -48,6 +49,22 @@ export const listSearch = z.object({
 export const periodSearch = {
   from: z.iso.date().optional().catch(undefined),
   to: z.iso.date().optional().catch(undefined),
+}
+/** Add to listSearch for a page whose "New" dialog can be opened by a link, and call useCreateLink */
+export const createSearch = { create: z.literal(true).optional().catch(undefined) }
+/** /roles?create=true opens the form. The address forgets it right away, so a refresh or going back doesn't open it again */
+export function useCreateLink(open: () => void, allowed: boolean) {
+  const { create } = useSearch({ strict: false })
+  const navigate = useNavigate()
+  const latest = useRef(open)
+  useEffect(() => {
+    latest.current = open
+  })
+  useEffect(() => {
+    if (!create) return
+    void navigate({ to: ".", search: (s) => ({ ...s, create: undefined }), replace: true })
+    if (allowed) latest.current()
+  }, [create, allowed, navigate])
 }
 interface Days {
   from?: string

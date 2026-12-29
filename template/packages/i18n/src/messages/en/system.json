@@ -7,6 +7,7 @@
   "cache": "Cache",
   "uptime": "System uptime",
   "description": "This server's health, and what the app runs on",
+  "purpose": "Load and state of the server",
   "appUptime": "App uptime",
   "duration": "{days, plural, =0 {} one {# day } other {# days }}{hours} h {minutes} min",
   "cpu": "CPU",

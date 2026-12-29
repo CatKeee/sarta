@@ -1,6 +1,7 @@
 {
   "title": "Settings",
   "description": "Changes apply within a minute. No restart needed.",
+  "purpose": "Name, logo, colors, sharing and email",
   "unsaved": "Unsaved changes",
   "secretSet": "Already set. Leave blank to keep it",
   "clear": "Clear",

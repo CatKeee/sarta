@@ -1,18 +1,10 @@
 import { dashboardStats } from "../../core/dashboard.ts"
 import { os } from "../../core/rpc.ts"
 import { fileReferences } from "../../core/storage.ts"
-import { newsSources, todayStats } from "../../core/workbench.ts"
-import { countPublished, countPublishedBetween, publishedSince, usesFile } from "./posts.repo.ts"
+import { countPublished, usesFile } from "./posts.repo.ts"
 import * as service from "./posts.service.ts"
 
 dashboardStats.push({ key: "posts", permission: "post:read", load: countPublished })
-todayStats.push({
-  key: "publishedPosts",
-  order: 20,
-  permission: "post:read",
-  load: countPublishedBetween,
-})
-newsSources.push({ kind: "postPublished", permission: "post:read", load: publishedSince })
 fileReferences.push(usesFile)
 
 /** Handlers do three things: read input, call the service, add audit details. Permissions are declared in the contract and checked centrally */

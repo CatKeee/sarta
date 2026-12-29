@@ -1,4 +1,4 @@
-import { and, count, desc, eq, like, not, or } from "drizzle-orm"
+import { and, desc, eq, like, not, or } from "drizzle-orm"
 import { contains, countRows, db, paginate, within } from "../../core/db/index.ts"
 import { files, staff } from "../../core/db/schema.ts"
 import { env } from "../../core/env.ts"
@@ -13,20 +13,6 @@ import {
   fileUrl,
   getFile,
 } from "../../core/storage.ts"
-import { todayStats } from "../../core/workbench.ts"
-
-todayStats.push({
-  key: "uploadedFiles",
-  order: 30,
-  permission: "file:read",
-  load: async (from, to) =>
-    (
-      await db
-        .select({ n: count() })
-        .from(files)
-        .where(and(eq(files.status, "ready"), within(files.createdAt, { from, to })))
-    )[0]!.n,
-})
 
 const media = ["image", "video", "audio"] as const
 

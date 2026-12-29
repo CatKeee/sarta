@@ -1,5 +1,6 @@
 {
   "title": "仪表盘",
+  "purpose": "全站数据和近期活动",
   "activity": "近 14 天后台操作",
   "operations": "操作次数",
   "stats": {

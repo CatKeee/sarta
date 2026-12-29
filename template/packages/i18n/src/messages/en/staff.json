@@ -1,6 +1,7 @@
 {
   "title": "Staff",
   "description": "People who can sign in to this console. Roles decide what they can do.",
+  "purpose": "Accounts that can sign in here",
   "create": "Add person",
   "edit": "Edit person",
   "roles": "Roles",

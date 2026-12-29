@@ -43,7 +43,7 @@ Every page is a `<Page>`: it fills the window and its header (title, optional ta
 </Page>
 ```
 
-Only the header and the footer have a dividing line; don't add one under the filters. Content starts at the left edge, forms too; only the workbench is centered. `actions` on `<Page>` is for buttons about the whole page, such as "Publish" in an editor.
+Only the header and the footer have a dividing line; don't add one under the filters. Content starts at the left edge, forms too; only the workbench is centered and `headless`. `actions` on `<Page>` is for buttons about the whole page, such as "Publish" in an editor.
 
 On phones the filters move into a drawer and table rows become cards, both from the same props. The first column is the card's title; a column with the key `actions` stays at the right edge.
 
@@ -77,6 +77,6 @@ On phones the filters move into a drawer and table rows become cards, both from 
 - Filters and page numbers go in the URL (`validateSearch: listSearch.extend(…)`), so they survive a refresh. Changing a filter goes back to page 1.
 - Give a list the two to four filters people would look for: status, category or type, and a date. A date filter needs `listSearch.extend({ ...periodSearch })` here, `...periodInput(search)` in the request, `listQuery.extend({ ...period })` in the contract and `within(column, input)` in the query.
 - Few fields: a dialog. Many fields or long text: a separate page, with `useBlocker` to protect unsaved changes.
-- The home page is the workbench (`routes/_app/index.tsx`, cards in `components/workbench/`). Every staff member sees it whatever their role: their own to-dos, schedule and shortcuts, plus announcements. Company-wide totals belong on the dashboard, which needs `dashboard:read`.
-- Modules add to the workbench from their `*.admin.ts`: `todayStats.push({ key, order, permission, load })` for a figure compared with yesterday (message `workbench.today.<key>`), and `newsSources.push({ kind, permission, load })` for things worth knowing. A new `kind` goes in `NewsKind` in the contract, in `components/workbench/news.tsx` and in `workbench.news.kinds`. People without the permission get neither, so choose the one that guards the data itself.
+- The home page is the workbench (`routes/_app/index.tsx`). Every staff member sees it whatever their role, so it holds things to use, not data: main actions, the few pages the person opens most, their own to-dos and account settings. It must not repeat the whole menu. Never list or count another module's records there; numbers belong on the dashboard, which needs `dashboard:read`.
+- A page gets onto the workbench by itself through `staticData.nav`, once it is among the six the person opens most; until there are visits, menu order decides. `lib/visits.ts` counts them in the browser. The message `<title>.purpose` is the line under its name. `nav.action` also offers its main button: `{ label: "create", permission }` opens `?create=true`, which needs `...createSearch` in `validateSearch` and `useCreateLink(open, can(permission))` in the page.
 - Dashboard stats: `dashboardStats.push({ key, permission, load })` in the module's `*.admin.ts`, with the message key `dashboard.stats.<key>`. People without that permission don't get the number.

@@ -1,6 +1,7 @@
 {
   "title": "Roles",
   "description": "Name a set of permissions, then assign it to people.",
+  "purpose": "Decide what each role may do",
   "create": "New role",
   "edit": "Edit role",
   "permissions": "Permissions",

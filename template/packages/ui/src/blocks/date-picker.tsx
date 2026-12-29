@@ -14,7 +14,7 @@ import { useLocale, useTranslations } from "use-intl"
 import { FieldShell, type FieldProps } from "./fields.tsx"
 
 /** Month names and the first day of the week. Add an entry when you add a language */
-export const calendarLocales: Record<string, typeof enUS> = { en: enUS, "zh-CN": zhCN }
+const calendarLocales: Record<string, typeof enUS> = { en: enUS, "zh-CN": zhCN }
 
 export interface DateRange {
   from: Date

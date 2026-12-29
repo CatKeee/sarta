@@ -1,5 +1,6 @@
 {
   "title": "Dashboard",
+  "purpose": "Totals and activity of the whole site",
   "activity": "Console activity, last 14 days",
   "operations": "Actions",
   "stats": {

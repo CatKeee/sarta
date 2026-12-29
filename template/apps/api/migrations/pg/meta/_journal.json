@@ -29,6 +29,13 @@
       "when": 1798517154829,
       "tag": "0003_announcements-and-schedule",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798526325751,
+      "tag": "0004_simplify-workbench",
+      "breakpoints": true
     }
   ]
 }

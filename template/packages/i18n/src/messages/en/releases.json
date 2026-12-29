@@ -1,6 +1,7 @@
 {
   "title": "Releases",
   "description": "Publish desktop installers and automatic updates.",
+  "purpose": "Publish desktop app versions and updates",
   "create": "New release",
   "edit": "Edit release",
   "version": "Version",

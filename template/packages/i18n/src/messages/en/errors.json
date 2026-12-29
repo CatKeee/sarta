@@ -45,6 +45,5 @@
   "RELEASE_SIGNATURE_REQUIRED": "This package type requires a signature",
   "DESKTOP_CODE_INVALID": "Sign-in expired. Start again from the app",
   "FILE_TYPE_NOT_ALLOWED": "This file type isn't allowed here",
-  "TODO_LIMIT": "Your to-do list is full. Clear some finished ones first",
-  "EVENT_LIMIT": "Your schedule is full. Delete some old entries first"
+  "TODO_LIMIT": "Your to-do list is full. Clear some finished ones first"
 }

@@ -1,6 +1,7 @@
 {
   "title": "网站设置",
   "description": "保存后一分钟内生效，不需要重启。",
+  "purpose": "名称、Logo、配色、分享和邮件",
   "unsaved": "有未保存的修改",
   "secretSet": "已设置，留空表示不修改",
   "clear": "清空",

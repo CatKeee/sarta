@@ -1,4 +1,4 @@
-import { and, asc, count, desc, eq, gte, ne, or } from "drizzle-orm"
+import { and, asc, count, desc, eq, ne, or } from "drizzle-orm"
 import { contains, countRows, db, paginate, within } from "../../core/db/index.ts"
 import { posts } from "./posts.table.ts"
 
@@ -63,24 +63,6 @@ export const update = async (id: string, values: Partial<PostRow>) =>
 export const remove = (id: string) => db.delete(posts).where(eq(posts.id, id))
 export const countPublished = async () =>
   (await db.select({ n: count() }).from(posts).where(eq(posts.status, "published")))[0]!.n
-const live = eq(posts.status, "published")
-export const countPublishedBetween = async (from: Date, to: Date) =>
-  (
-    await db
-      .select({ n: count() })
-      .from(posts)
-      .where(and(live, within(posts.publishedAt, { from, to })))
-  )[0]!.n
-export const publishedSince = async (since: Date, limit: number) =>
-  (
-    await db
-      .select({ id: posts.id, title: posts.title, at: posts.publishedAt })
-      .from(posts)
-      .where(and(live, gte(posts.publishedAt, since)))
-      .orderBy(desc(posts.publishedAt))
-      .limit(limit)
-  ).map((r) => ({ ...r, at: r.at! }))
-
 /** Publishes only when due and still at the originally scheduled time; after a reschedule or cancel, old jobs do nothing */
 export const publishScheduled = (id: string, at: Date) =>
   db

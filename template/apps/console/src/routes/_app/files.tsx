@@ -17,6 +17,7 @@ import { useTranslations } from "use-intl"
 import { z } from "zod"
 import {
   choiceFilter,
+  createSearch,
   DataTable,
   FilterBar,
   ListAction,
@@ -25,6 +26,7 @@ import {
   periodInput,
   periodSearch,
   SearchInput,
+  useCreateLink,
 } from "@/components/data-table"
 import { FormDialog, useConfirm } from "@/components/dialogs"
 import { Dropzone, useDrop, usePaste } from "@/components/dropzone"
@@ -41,10 +43,18 @@ import { canRetry, useUploads } from "@/lib/upload"
 const Visibility = z.enum(["public", "private"])
 export const Route = createFileRoute("/_app/files")({
   staticData: {
-    nav: { title: "files", group: "content", order: 50, icon: FolderIcon, permission: "file:read" },
+    nav: {
+      title: "files",
+      group: "content",
+      order: 50,
+      icon: FolderIcon,
+      permission: "file:read",
+      action: { label: "upload", permission: "file:create" },
+    },
   },
   validateSearch: listSearch.extend({
     ...periodSearch,
+    ...createSearch,
     type: FileType.optional().catch(undefined),
     visibility: Visibility.optional().catch(undefined),
   }),
@@ -83,6 +93,7 @@ function FilesPage() {
   const filtered = !!q || filters.some((f) => f.active)
   /** Files dropped on the page open the dialog with them already in the list */
   const [uploading, setUploading] = useState<File[]>()
+  useCreateLink(() => setUploading([]), can("file:create"))
   const [preview, setPreview] = useState<FileRow>()
   const [renaming, setRenaming] = useState<FileRow>()
   const receives = can("file:create") && !uploading

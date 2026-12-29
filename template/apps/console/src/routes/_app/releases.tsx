@@ -19,11 +19,13 @@ import { toast } from "sonner"
 import { useTranslations } from "use-intl"
 import {
   choiceFilter,
+  createSearch,
   FilterBar,
   ListAction,
   ListArea,
   listSearch,
   SearchInput,
+  useCreateLink,
 } from "@/components/data-table"
 import { FormDialog, useConfirm } from "@/components/dialogs"
 import { FileField } from "@/components/file-field"
@@ -39,9 +41,17 @@ import { z } from "zod"
 
 export const Route = createFileRoute("/_app/releases")({
   staticData: {
-    nav: { title: "releases", group: "content", order: 30, icon: PackageIcon, permission: "release:read" },
+    nav: {
+      title: "releases",
+      group: "content",
+      order: 30,
+      icon: PackageIcon,
+      permission: "release:read",
+      action: { label: "create", permission: "release:write" },
+    },
   },
   validateSearch: listSearch.extend({
+    ...createSearch,
     channel: Channel.optional().catch(undefined),
     status: ReleaseStatus.optional().catch(undefined),
   }),
@@ -77,6 +87,7 @@ function ReleasesPage() {
   ]
   const filtered = !!q || filters.some((f) => f.active)
   const [dialog, setDialog] = useState<{ type: "form"; row?: Release } | { type: "artifact"; row: Release }>()
+  useCreateLink(() => setDialog({ type: "form" }), can("release:write"))
   const query = useQuery(
     api.admin.releases.list.queryOptions({
       input: { page, pageSize, q, channel, status },

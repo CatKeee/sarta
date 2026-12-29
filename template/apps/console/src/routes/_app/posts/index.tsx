@@ -27,7 +27,14 @@ import { z } from "zod"
 
 export const Route = createFileRoute("/_app/posts/")({
   staticData: {
-    nav: { title: "posts", group: "content", order: 10, icon: NewspaperIcon, permission: "post:read" },
+    nav: {
+      title: "posts",
+      group: "content",
+      order: 10,
+      icon: NewspaperIcon,
+      permission: "post:read",
+      action: { label: "create", permission: "post:create", to: "/posts/new" },
+    },
   },
   validateSearch: listSearch.extend({
     ...periodSearch,

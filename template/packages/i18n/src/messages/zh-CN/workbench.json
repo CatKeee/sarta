@@ -1,70 +1,29 @@
 {
   "title": "工作台",
   "greeting": {
-    "night": "夜深了，{name}",
     "morning": "早上好，{name}",
-    "noon": "中午好，{name}",
     "afternoon": "下午好，{name}",
     "evening": "晚上好，{name}"
   },
-  "openTodos": "{count} 项待办未完成",
-  "noTodos": "没有未完成的待办",
-  "eventsToday": "今天有 {count} 个日程",
-  "protect": "开启双因素认证",
-  "protectHint": "你的账号目前只有密码保护",
-  "today": {
-    "newUsers": "今日新增用户",
-    "publishedPosts": "今日发布文章",
-    "uploadedFiles": "今日上传文件",
-    "failedJobs": "今日失败任务"
-  },
-  "change": "较昨日同时段 {change, number, ::sign-always}",
-  "noChange": "与昨日同时段持平",
-  "shortcuts": {
-    "title": "快捷入口",
-    "description": "常用功能快速直达",
-    "edit": "设置快捷入口",
-    "limit": "最多选择 {max} 个",
-    "empty": "还没有快捷入口，可以点右上角添加。"
-  },
-  "news": {
-    "title": "最近动态",
-    "description": "近 7 天值得关注的事",
-    "empty": "近 7 天没有新动态",
-    "kinds": {
-      "jobFailed": "任务 {title} 执行失败",
-      "userJoined": "新用户 {title} 注册",
-      "postPublished": "文章《{title}》已发布",
-      "releasePublished": "版本 {title} 已发布"
-    }
-  },
+  "actions": "常用操作",
+  "frequent": "常用功能",
+  "noPages": "你的角色还没有可以使用的功能，请联系管理员开通。",
   "todos": {
     "title": "我的待办",
-    "placeholder": "要做什么？",
-    "add": "添加待办",
-    "save": "添加",
+    "placeholder": "添加待办，按回车保存",
+    "add": "添加",
+    "empty": "暂无待办。这个列表只有你自己能看到。",
     "clearDone": "清除已完成",
     "rename": "修改",
-    "remove": "删除「{title}」",
-    "tabs": {
-      "all": "全部({count})",
-      "open": "待办({count})",
-      "done": "完成({count})"
-    },
-    "empty": {
-      "all": "还没有待办，这里只有你自己能看到。",
-      "open": "待办已全部完成",
-      "done": "还没有完成的待办"
-    }
+    "remove": "删除「{title}」"
   },
-  "schedule": {
-    "title": "日程",
-    "description": "点选日期查看当天安排，仅自己可见",
-    "add": "添加日程",
-    "edit": "修改日程",
-    "remove": "删除「{title}」",
-    "empty": "当天没有安排",
-    "what": "内容",
-    "when": "时间"
+  "account": {
+    "title": "我的账号",
+    "password": "修改密码",
+    "twoFactor": "双因素认证",
+    "on": "已开启",
+    "off": "未开启",
+    "language": "界面语言",
+    "appearance": "外观"
   }
 }

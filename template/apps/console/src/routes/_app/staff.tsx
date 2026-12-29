@@ -12,11 +12,13 @@ import { useTranslations } from "use-intl"
 import { z } from "zod"
 import {
   choiceFilter,
+  createSearch,
   DataTable,
   FilterBar,
   ListAction,
   listSearch,
   SearchInput,
+  useCreateLink,
 } from "@/components/data-table"
 import { FormDialog, useConfirm } from "@/components/dialogs"
 import { PasswordField, SwitchField, TextField } from "@app/ui/blocks/fields"
@@ -29,9 +31,17 @@ import { useCan, useMe } from "@/lib/session"
 
 export const Route = createFileRoute("/_app/staff")({
   staticData: {
-    nav: { title: "staff", group: "people", order: 10, icon: ShieldUserIcon, permission: "staff:read" },
+    nav: {
+      title: "staff",
+      group: "people",
+      order: 10,
+      icon: ShieldUserIcon,
+      permission: "staff:read",
+      action: { label: "create", permission: "staff:create" },
+    },
   },
   validateSearch: listSearch.extend({
+    ...createSearch,
     /** A role's ID, or SUPER */
     role: z.string().optional().catch(undefined),
     status: z.enum(["enabled", "disabled"]).optional().catch(undefined),
@@ -81,6 +91,7 @@ function StaffPage() {
   ]
   const filtered = !!q || filters.some((f) => f.active)
   const [dialog, setDialog] = useState<{ type: "create" } | { type: "edit" | "password"; row: Staff }>()
+  useCreateLink(() => setDialog({ type: "create" }), can("staff:create"))
   const query = useQuery(
     api.admin.staff.list.queryOptions({
       input: {

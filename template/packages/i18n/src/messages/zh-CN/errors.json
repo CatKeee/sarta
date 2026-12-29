@@ -45,6 +45,5 @@
   "RELEASE_SIGNATURE_REQUIRED": "此类更新包必须填写签名",
   "DESKTOP_CODE_INVALID": "登录已过期，请在应用里重新登录",
   "FILE_TYPE_NOT_ALLOWED": "不支持这种文件类型",
-  "TODO_LIMIT": "待办已达上限，请先清理一些已完成的",
-  "EVENT_LIMIT": "日程已满，请先删除一些旧的日程"
+  "TODO_LIMIT": "待办已达上限，请先清理一些已完成的"
 }

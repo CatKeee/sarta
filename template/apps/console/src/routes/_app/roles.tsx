@@ -10,11 +10,13 @@ import { toast } from "sonner"
 import { useTranslations } from "use-intl"
 import {
   choiceFilter,
+  createSearch,
   DataTable,
   FilterBar,
   ListAction,
   listSearch,
   SearchInput,
+  useCreateLink,
 } from "@/components/data-table"
 import { FormDialog, useConfirm } from "@/components/dialogs"
 import { TextField } from "@app/ui/blocks/fields"
@@ -27,11 +29,18 @@ import { z } from "zod"
 
 export const Route = createFileRoute("/_app/roles")({
   staticData: {
-    nav: { title: "roles", group: "people", order: 20, icon: KeyRoundIcon, permission: "role:read" },
+    nav: {
+      title: "roles",
+      group: "people",
+      order: 20,
+      icon: KeyRoundIcon,
+      permission: "role:read",
+      action: { label: "create", permission: "role:create" },
+    },
   },
   validateSearch: listSearch
     .pick({ q: true })
-    .extend({ members: z.enum(["some", "none"]).optional().catch(undefined) }),
+    .extend({ ...createSearch, members: z.enum(["some", "none"]).optional().catch(undefined) }),
   component: RolesPage,
 })
 type Role = ApiOutputs["admin"]["roles"]["list"][number]
@@ -41,6 +50,7 @@ function RolesPage() {
   const can = useCan()
   const confirm = useConfirm()
   const [editing, setEditing] = useState<Role | "new">()
+  useCreateLink(() => setEditing("new"), can("role:create"))
   const { q, members } = Route.useSearch()
   const navigate = Route.useNavigate()
   const filters = [

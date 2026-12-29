@@ -7,6 +7,7 @@
   "cache": "缓存",
   "uptime": "系统已运行",
   "description": "服务器运行状况，以及应用的运行环境",
+  "purpose": "服务器负载和运行环境",
   "appUptime": "应用已运行",
   "duration": "{days, plural, =0 {} other {# 天 }}{hours} 小时 {minutes} 分",
   "cpu": "CPU",
