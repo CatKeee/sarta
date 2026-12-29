@@ -100,11 +100,16 @@ function PostsPage() {
               <Link
                 to="/posts/$id"
                 params={{ id: r.id }}
-                className="block max-w-sm truncate font-medium hover:underline"
+                className="block max-w-88 truncate font-medium hover:underline"
               >
                 {r.title}
               </Link>
             ),
+          },
+          {
+            key: "category",
+            header: t("posts.fields.category"),
+            cell: (r) => <span className="block max-w-32 truncate">{r.category || "—"}</span>,
           },
           {
             key: "locale",

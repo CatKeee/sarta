@@ -10,7 +10,8 @@
     "content": "正文",
     "cover": "封面",
     "locale": "语言",
-    "publishedAt": "发布时间"
+    "publishedAt": "发布时间",
+    "category": "分类"
   },
   "slugHint": "小写字母、数字和连字符",
   "contentHint": "支持 Markdown",
@@ -30,5 +31,6 @@
   "summarize": "AI 生成摘要",
   "uploadCover": "上传封面",
   "removeCover": "移除封面",
-  "searchPlaceholder": "搜索标题"
+  "searchPlaceholder": "搜索标题",
+  "categoryHint": "博客按分类展示文章。可以选择已有的，也可以直接输入新的"
 }

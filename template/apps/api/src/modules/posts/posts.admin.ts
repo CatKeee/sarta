@@ -4,13 +4,14 @@ import { fileReferences } from "../../core/storage.ts"
 import { countPublished, usesFile } from "./posts.repo.ts"
 import * as service from "./posts.service.ts"
 
-dashboardStats.push({ key: "posts", load: countPublished })
+dashboardStats.push({ key: "posts", permission: "post:read", load: countPublished })
 fileReferences.push(usesFile)
 
 /** Handlers do three things: read input, call the service, add audit details. Permissions are declared in the contract and checked centrally */
 export const handlers = {
   list: os.admin.posts.list.handler(({ input }) => service.listPosts(input)),
   get: os.admin.posts.get.handler(({ input }) => service.getPost(input.id)),
+  categories: os.admin.posts.categories.handler(({ input }) => service.listCategories(input)),
   create: os.admin.posts.create.handler(({ input, context }) => {
     context.audit({ target: input.title })
     return service.createPost(input)

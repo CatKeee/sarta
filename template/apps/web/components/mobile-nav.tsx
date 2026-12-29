@@ -17,7 +17,7 @@ export function MobileNav() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        render={<Button variant="ghost" size="icon" className="sm:hidden" aria-label={t("common.menu")} />}
+        render={<Button variant="ghost" size="icon" className="md:hidden" aria-label={t("common.menu")} />}
       >
         <MenuIcon />
       </DropdownMenuTrigger>

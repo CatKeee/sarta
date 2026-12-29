@@ -1,0 +1,47 @@
+{
+  "title": "工作台",
+  "greeting": {
+    "morning": "早上好，{name}",
+    "afternoon": "下午好，{name}",
+    "evening": "晚上好，{name}"
+  },
+  "protect": {
+    "title": "你的账号目前只有密码保护",
+    "body": "开启双因素认证后，即使密码泄露，别人也无法登录。",
+    "action": "去开启"
+  },
+  "shortcuts": "我的功能",
+  "noShortcuts": "你的角色还没有可以使用的功能，请联系管理员开通。",
+  "todos": {
+    "title": "我的待办",
+    "placeholder": "添加待办，按回车保存",
+    "add": "添加",
+    "empty": "暂无待办。这个列表只有你自己能看到。",
+    "clearDone": "清除已完成",
+    "rename": "修改",
+    "remove": "删除「{title}」"
+  },
+  "recent": {
+    "title": "我最近的操作",
+    "empty": "你在后台做的修改会显示在这里。"
+  },
+  "verbs": {
+    "create": "新建",
+    "update": "修改",
+    "remove": "删除",
+    "publish": "发布",
+    "archive": "下架",
+    "upload": "上传",
+    "completeUpload": "上传",
+    "createUpload": "开始上传",
+    "setDisabled": "启用或禁用",
+    "resetPassword": "重置密码",
+    "retryJob": "重试任务",
+    "testMail": "发送测试邮件",
+    "updateConfig": "修改配置",
+    "run": "调试",
+    "addArtifact": "添加安装包",
+    "removeArtifact": "移除安装包",
+    "withdraw": "撤回"
+  }
+}

@@ -1,4 +1,4 @@
-import { and, asc, count, desc, eq, or } from "drizzle-orm"
+import { and, asc, count, desc, eq, ne, or } from "drizzle-orm"
 import { contains, countRows, db, paginate } from "../../core/db/index.ts"
 import { posts } from "./posts.table.ts"
 
@@ -12,13 +12,18 @@ type ListInput = {
   sort?: "createdAt" | "publishedAt" | "title"
   desc?: boolean
   locale?: string
+  category?: string
 }
-export type PostValues = Pick<PostRow, "slug" | "title" | "summary" | "content" | "coverUrl" | "locale">
+export type PostValues = Pick<
+  PostRow,
+  "slug" | "title" | "summary" | "content" | "coverUrl" | "category" | "locale"
+>
 
 export function list(input: ListInput) {
   const where = and(
     input.status ? eq(posts.status, input.status) : undefined,
     input.locale ? eq(posts.locale, input.locale) : undefined,
+    input.category ? eq(posts.category, input.category) : undefined,
     input.q ? or(contains(posts.title, input.q), contains(posts.slug, input.q)) : undefined,
   )
   const order = (input.desc === false ? asc : desc)(posts[input.sort ?? "createdAt"])
@@ -28,6 +33,19 @@ export function list(input: ListInput) {
     db.select(countRows).from(posts).where(where),
   )
 }
+export const categories = ({ locale, status }: Pick<ListInput, "locale" | "status">) =>
+  db
+    .select({ name: posts.category, count: count() })
+    .from(posts)
+    .where(
+      and(
+        ne(posts.category, ""),
+        locale ? eq(posts.locale, locale) : undefined,
+        status ? eq(posts.status, status) : undefined,
+      ),
+    )
+    .groupBy(posts.category)
+    .orderBy(desc(count()), asc(posts.category))
 export const byId = async (id: string) => (await db.select().from(posts).where(eq(posts.id, id)))[0]
 export const bySlug = async (slug: string, locale: string) =>
   (

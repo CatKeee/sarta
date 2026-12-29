@@ -1,67 +1,148 @@
+import { Alert, AlertAction, AlertDescription, AlertTitle } from "@app/ui/components/alert"
+import { Button } from "@app/ui/components/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@app/ui/components/card"
-import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@app/ui/components/chart"
 import { Skeleton } from "@app/ui/components/skeleton"
 import { useQuery } from "@tanstack/react-query"
-import { createFileRoute } from "@tanstack/react-router"
-import { LayoutDashboardIcon } from "lucide-react"
-import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
-import { useTranslations } from "use-intl"
+import { createFileRoute, Link } from "@tanstack/react-router"
+import { HouseIcon, ShieldAlertIcon } from "lucide-react"
+import { useNow, useTranslations } from "use-intl"
+import { useNavItems } from "@/components/app-shell"
 import { ErrorState, Page, PageBody } from "@/components/page"
+import { useSettingsDialog } from "@/components/settings-dialog/index"
+import { TodoCard } from "@/components/workbench/todos"
 import { api } from "@/lib/api"
 import { useFormat } from "@/lib/format"
+import { useMe } from "@/lib/session"
 
+/**
+ * Where everyone lands after signing in. No permission is needed, so it only shows what belongs to the person:
+ * their pages, to-dos and own actions. Figures about the site go on the dashboard.
+ */
 export const Route = createFileRoute("/_app/")({
-  staticData: { nav: { title: "dashboard", group: "overview", order: 0, icon: LayoutDashboardIcon } },
-  component: Dashboard,
+  staticData: { nav: { title: "workbench", group: "overview", order: 0, icon: HouseIcon } },
+  component: Workbench,
 })
 
-function Dashboard() {
-  const t = useTranslations("dashboard")
-  const f = useFormat()
-  const { data, error, refetch } = useQuery(api.admin.system.dashboard.queryOptions())
+function Workbench() {
+  const t = useTranslations("workbench")
+  const me = useMe()
+  const openSettings = useSettingsDialog()
   return (
     <Page title={t("title")}>
-      <PageBody>
+      <PageBody className="max-w-6xl">
+        <Greeting />
+        {!me.twoFactorEnabled && (
+          <Alert role="note">
+            <ShieldAlertIcon />
+            <AlertTitle>{t("protect.title")}</AlertTitle>
+            <AlertDescription>{t("protect.body")}</AlertDescription>
+            <AlertAction>
+              <Button variant="outline" size="sm" onClick={() => openSettings("security")}>
+                {t("protect.action")}
+              </Button>
+            </AlertAction>
+          </Alert>
+        )}
+        <Shortcuts />
+        <div className="grid items-start gap-6 lg:grid-cols-2">
+          <TodoCard />
+          <RecentCard />
+        </div>
+      </PageBody>
+    </Page>
+  )
+}
+
+function Greeting() {
+  const t = useTranslations()
+  const me = useMe()
+  const f = useFormat()
+  const now = useNow({ updateInterval: 60_000 })
+  const { data } = useQuery(api.admin.workbench.overview.queryOptions())
+  const hour = now.getHours()
+  const time = hour < 5 || hour >= 18 ? "evening" : hour < 12 ? "morning" : "afternoon"
+  const roles = me.isSuper ? [t("staff.super")] : (data?.roles ?? [])
+  return (
+    <header className="flex flex-col gap-1">
+      <h2 className="text-2xl font-semibold text-balance">
+        {t(`workbench.greeting.${time}`, { name: me.name })}
+      </h2>
+      <p className="text-sm text-muted-foreground">{[f.weekday(now), ...roles].join(" · ")}</p>
+    </header>
+  )
+}
+
+function Shortcuts() {
+  const t = useTranslations()
+  const items = useNavItems().filter((item) => item.to !== "/")
+  return (
+    <section className="flex flex-col gap-3">
+      <h2 className="font-medium">{t("workbench.shortcuts")}</h2>
+      {items.length ? (
+        <ul className="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-2">
+          {items.map(({ to, title, icon: Icon }) => (
+            <li key={to}>
+              <Link
+                to={to}
+                className="flex h-full items-center gap-2.5 rounded-lg border bg-card p-3 text-sm outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+              >
+                <Icon className="size-4 shrink-0 text-muted-foreground" />
+                {t(`${title}.title`)}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="text-sm text-muted-foreground">{t("workbench.noShortcuts")}</p>
+      )}
+    </section>
+  )
+}
+
+function RecentCard() {
+  const t = useTranslations()
+  const f = useFormat()
+  const { data, error, refetch } = useQuery(api.admin.workbench.overview.queryOptions())
+  /** "posts.publish" reads as "Posts · Publish". Modules without texts of their own show the code */
+  const label = (action: string) => {
+    const [module, verb] = action.split(".")
+    const title = `${module}.title`
+    const key = `workbench.verbs.${verb}`
+    return t.has(title as never) && t.has(key as never) ? `${t(title as never)} · ${t(key as never)}` : action
+  }
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>
+          <h2>{t("workbench.recent.title")}</h2>
+        </CardTitle>
+      </CardHeader>
+      <CardContent>
         {error && !data ? (
           <ErrorState error={error} retry={() => void refetch()} />
         ) : !data ? (
-          <Skeleton className="h-80 w-full" />
-        ) : (
-          <>
-            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border lg:grid-cols-[repeat(auto-fit,minmax(10rem,1fr))]">
-              {data.stats.map(({ key, value }) => (
-                <div key={key} className="flex flex-col gap-1 bg-card p-4">
-                  <dt className="text-sm text-muted-foreground">{t(`stats.${key}` as never)}</dt>
-                  <dd className="text-2xl font-semibold tabular-nums">{f.number(value)}</dd>
-                </div>
-              ))}
-            </dl>
-            <Card>
-              <CardHeader>
-                <CardTitle>{t("activity")}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <ChartContainer
-                  className="h-56 w-full"
-                  config={{ count: { label: t("operations"), color: "var(--chart-1)" } }}
+          <Skeleton className="h-32 w-full" />
+        ) : data.recent.length ? (
+          <ul className="divide-y">
+            {data.recent.map((row) => (
+              <li key={row.id} className="flex items-baseline gap-4 py-2 first:pt-0 last:pb-0">
+                <span className="min-w-0 flex-1 truncate">
+                  {label(row.action)}
+                  {row.target && <span className="ml-2 text-muted-foreground">{row.target}</span>}
+                </span>
+                <time
+                  dateTime={row.createdAt.toISOString()}
+                  className="shrink-0 text-xs text-muted-foreground"
                 >
-                  <BarChart data={data.activity} accessibilityLayer>
-                    <CartesianGrid vertical={false} />
-                    <XAxis
-                      dataKey="date"
-                      tickLine={false}
-                      axisLine={false}
-                      tickFormatter={(d: string) => d.slice(5)}
-                    />
-                    <ChartTooltip content={<ChartTooltipContent />} />
-                    <Bar dataKey="count" fill="var(--color-count)" radius={3} maxBarSize={32} />
-                  </BarChart>
-                </ChartContainer>
-              </CardContent>
-            </Card>
-          </>
+                  {f.dateTime(row.createdAt)}
+                </time>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="py-6 text-center text-muted-foreground">{t("workbench.recent.empty")}</p>
         )}
-      </PageBody>
-    </Page>
+      </CardContent>
+    </Card>
   )
 }

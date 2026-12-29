@@ -133,7 +133,11 @@ export const auditLogs = table(
     requestId: str().notNull(),
     createdAt: created(),
   },
-  (t) => [index("audit_logs_created_idx").on(t.createdAt)],
+  (t) => [
+    index("audit_logs_created_idx").on(t.createdAt),
+    // The workbench shows people their own latest actions
+    index("audit_logs_staff_created_idx").on(t.staffId, t.createdAt),
+  ],
 )
 export const files = table(
   "files",

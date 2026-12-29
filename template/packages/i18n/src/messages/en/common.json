@@ -93,5 +93,7 @@
     "title": "Drop files here, or click to choose",
     "limit": "Up to {size} each",
     "types": "{types}, up to {size}"
-  }
+  },
+  "expandSidebar": "Expand sidebar",
+  "collapseSidebar": "Collapse sidebar"
 }

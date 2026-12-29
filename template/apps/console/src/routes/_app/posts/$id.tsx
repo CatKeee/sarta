@@ -63,10 +63,12 @@ function Editor({ post }: { post?: Post }) {
     summary: p?.summary ?? "",
     content: p?.content ?? "",
     coverUrl: p?.coverUrl ?? null,
+    category: p?.category ?? "",
     locale: p?.locale ?? locale,
   })
   const form = useForm(PostInput, initial(post))
   const { values, errors, set } = form
+  const categories = useQuery(api.admin.posts.categories.queryOptions({ input: { locale: values.locale } }))
   const editable = can(post ? "post:update" : "post:create")
   useBlocker({
     shouldBlockFn: ({ current, next }) =>
@@ -201,6 +203,20 @@ function Editor({ post }: { post?: Post }) {
                 onChange={(v) => set("locale", v)}
                 options={locales.map((l) => ({ value: l as string, label: localeNames[l] }))}
               />
+              <TextField
+                label={t("posts.fields.category")}
+                hint={t("posts.categoryHint")}
+                list="post-categories"
+                autoComplete="off"
+                value={values.category ?? ""}
+                error={errors.category}
+                onChange={(v) => set("category", v)}
+              />
+              <datalist id="post-categories">
+                {categories.data?.map(({ name }) => (
+                  <option key={name} value={name} />
+                ))}
+              </datalist>
               <TextareaField
                 label={t("posts.fields.summary")}
                 value={values.summary ?? ""}

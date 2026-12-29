@@ -10,6 +10,7 @@ export const posts = table(
     summary: str().notNull().default(""),
     content: str().notNull().default(""),
     coverUrl: str(),
+    category: str().notNull().default(""),
     status: str().$type<"draft" | "scheduled" | "published" | "archived">().notNull().default("draft"),
     publishedAt: time(),
     createdAt: time()

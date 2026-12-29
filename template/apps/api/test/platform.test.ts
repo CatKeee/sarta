@@ -44,6 +44,19 @@ test("every console procedure: 401 signed out, 403 without permission", async ()
   }
 })
 
+test("the dashboard only counts what the person may see", async () => {
+  const dashboard = async (permissions: string[]) =>
+    (await staffWith(permissions)).api.admin.system.dashboard()
+  expect(await dashboard(["dashboard:read"])).toEqual({ stats: [], activity: null })
+  const files = await dashboard(["dashboard:read", "file:read"])
+  expect(files.stats.map((s) => s.key)).toEqual(["files"])
+  const audit = await dashboard(["dashboard:read", "audit:read"])
+  expect(audit.stats).toEqual([])
+  expect(audit.activity).toHaveLength(14)
+  const root = await (await signIn(admin.email)).api.admin.system.dashboard()
+  expect(root.stats.map((s) => s.key)).toContain("staff")
+})
+
 test("can't grant permissions you lack or touch super admins", async () => {
   const b = await staffWith(["role:create", "staff:read", "staff:update", "staff:delete"])
   expect(await code(b.api.admin.roles.create({ name: "evil", permissions: [...allPermissions] }))).toBe(

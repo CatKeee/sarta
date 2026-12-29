@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { DownloadList } from "@/components/download-list"
 import { Markdown } from "@/components/markdown"
+import { PageHeader } from "@/components/page-header"
 import { pageMetadata } from "@/lib/metadata"
 import { publicApi } from "@/lib/server"
 
@@ -21,13 +22,11 @@ export default async function DownloadPage({ params }: PageProps<"/[locale]/down
     publicApi.releases.latest({}).catch(() => null),
   ])
   return (
-    <div className="mx-auto flex max-w-3xl flex-col gap-8 px-4 py-16 sm:px-6">
-      <header className="flex flex-col gap-2">
-        <h1 className="text-3xl font-semibold">{t("title")}</h1>
-        <p className="text-muted-foreground">
-          {release ? t("version", { version: release.version }) : t("empty")}
-        </p>
-      </header>
+    <div className="mx-auto flex max-w-6xl flex-col gap-12 px-4 py-16 sm:px-6 sm:py-20">
+      <PageHeader
+        title={t("title")}
+        description={release ? t("version", { version: release.version }) : t("empty")}
+      />
       {release && (
         <DownloadList
           artifacts={release.artifacts.map(({ id, platform, arch, size, url }) => ({
@@ -42,7 +41,7 @@ export default async function DownloadPage({ params }: PageProps<"/[locale]/down
       {release?.notes && (
         <section className="flex flex-col gap-3">
           <h2 className="text-xl font-semibold">{t("notes")}</h2>
-          <Markdown className="article">{release.notes}</Markdown>
+          <Markdown className="article max-w-2xl">{release.notes}</Markdown>
         </section>
       )}
     </div>

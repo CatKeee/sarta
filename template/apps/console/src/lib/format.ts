@@ -7,6 +7,7 @@ export function useFormat() {
     dateTime: (value: Date | null | undefined) =>
       value ? f.dateTime(value, { dateStyle: "medium", timeStyle: "short" }) : "—",
     date: (value: Date | null | undefined) => (value ? f.dateTime(value, { dateStyle: "medium" }) : "—"),
+    weekday: (value: Date) => f.dateTime(value, { month: "long", day: "numeric", weekday: "long" }),
     number: (value: number) => f.number(value),
     bytes: (value: number) => {
       const units = ["B", "KB", "MB", "GB", "TB"]

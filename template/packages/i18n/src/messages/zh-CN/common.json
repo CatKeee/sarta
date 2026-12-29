@@ -93,5 +93,7 @@
     "title": "把文件拖到这里，或点击选择",
     "limit": "单个不超过 {size}",
     "types": "{types}，不超过 {size}"
-  }
+  },
+  "expandSidebar": "展开侧边栏",
+  "collapseSidebar": "收起侧边栏"
 }

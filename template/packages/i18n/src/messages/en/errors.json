@@ -43,5 +43,6 @@
   "RELEASE_NOT_DRAFT": "Only drafts can be changed or deleted",
   "RELEASE_SIGNATURE_REQUIRED": "This package type requires a signature",
   "DESKTOP_CODE_INVALID": "Sign-in expired. Start again from the app",
-  "FILE_TYPE_NOT_ALLOWED": "This file type isn't allowed here"
+  "FILE_TYPE_NOT_ALLOWED": "This file type isn't allowed here",
+  "TODO_LIMIT": "Your to-do list is full. Clear some finished ones first"
 }

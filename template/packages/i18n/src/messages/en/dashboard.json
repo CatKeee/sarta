@@ -8,5 +8,7 @@
     "files": "Files",
     "posts": "Published posts",
     "failedJobs": "Failed jobs"
-  }
+  },
+  "empty": "No figures to show",
+  "emptyHint": "Your role can open the dashboard, but not the data behind it."
 }

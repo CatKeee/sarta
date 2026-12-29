@@ -23,6 +23,7 @@ export const Post = z.object({
   summary: z.string(),
   content: z.string(),
   coverUrl: z.string().nullable(),
+  category: z.string(),
   locale: z.string(),
   status: PostStatus,
   publishedAt: z.date().nullable(),
@@ -41,10 +42,14 @@ export const PostInput = z.object({
   summary: z.string().max(500).default(""),
   content: z.string().max(200_000).default(""),
   coverUrl: z.string().max(500).nullable().default(null),
+  /** Free text, one per post. A category exists as long as a post uses it, so there is nothing to manage */
+  category: z.string().trim().max(40).default(""),
   locale: z.string().min(2).max(10),
 })
 
 const PostSummary = Post.omit({ content: true })
+const PostCategory = z.object({ name: z.string(), count: z.int() })
+const localeInput = z.object({ locale: z.string().optional() })
 
 /** The module's own error codes: typed, shown by the frontend as errors.<code> */
 const slugTaken = { POST_SLUG_TAKEN: { status: 409, data: z.object({ slug: z.string() }) } } as const
@@ -61,6 +66,11 @@ export const admin = {
     )
     .output(listOutput(PostSummary)),
   get: adminApi("post:read").route({ method: "GET", path: "/admin/posts/{id}" }).input(idInput).output(Post),
+  /** Categories in use, drafts included, to suggest while editing */
+  categories: adminApi("post:read")
+    .route({ method: "GET", path: "/admin/post-categories" })
+    .input(localeInput)
+    .output(z.array(PostCategory)),
   create: adminApi("post:create")
     .route({ method: "POST", path: "/admin/posts" })
     .errors(slugTaken)
@@ -89,10 +99,15 @@ export const admin = {
 export const publicRoutes = {
   list: publicApi
     .route({ method: "GET", path: "/public/posts" })
-    .input(z.object({ page: z.int().min(1).default(1), locale: z.string().optional() }))
+    .input(localeInput.extend({ page: z.int().min(1).default(1), category: z.string().max(40).optional() }))
     .output(listOutput(PostSummary)),
+  /** Categories with published posts, the most used first */
+  categories: publicApi
+    .route({ method: "GET", path: "/public/post-categories" })
+    .input(localeInput)
+    .output(z.array(PostCategory)),
   bySlug: publicApi
     .route({ method: "GET", path: "/public/posts/{slug}" })
-    .input(z.object({ slug: z.string(), locale: z.string().optional() }))
+    .input(localeInput.extend({ slug: z.string() }))
     .output(Post),
 }

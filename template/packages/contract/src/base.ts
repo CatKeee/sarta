@@ -7,6 +7,8 @@ export interface RouteMeta {
   audience: Audience
   /** Required for console procedures: a permission code, or AUTHENTICATED (any signed-in staff). The API refuses to start without it */
   permission?: string
+  /** false keeps changes out of the audit log. Only for a person's own data, see personalApi */
+  audit?: false
 }
 
 /** Any signed-in staff member may call it */
@@ -16,6 +18,8 @@ const base = oc.$meta<RouteMeta>({ audience: "public" })
 
 /** Console procedure. permission must be declared in some module's permissions, or be AUTHENTICATED */
 export const adminApi = (permission: string) => base.meta({ audience: "admin", permission })
+/** For a staff member's own data, such as to-dos: any signed-in staff may call it, and nobody else can read it in the audit log */
+export const personalApi = base.meta({ audience: "admin", permission: AUTHENTICATED, audit: false })
 /** For signed-in website users */
 export const appApi = base.meta({ audience: "app" })
 /** For anyone */

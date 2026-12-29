@@ -10,7 +10,8 @@
     "system": "系统监控",
     "ai": "AI",
     "post": "文章",
-    "release": "版本"
+    "release": "版本",
+    "dashboard": "仪表盘"
   },
   "actions": {
     "read": "查看",

@@ -1,0 +1,130 @@
+{
+  "title": "Features",
+  "description": "What you get from the first day, for the people who run the site and the people who visit it.",
+  "areas": {
+    "console": {
+      "title": "Admin console",
+      "intro": "One place to run the site, with access that fits each person.",
+      "items": {
+        "workbench": {
+          "title": "Workbench",
+          "body": "Everyone starts on a page with their own shortcuts, to-dos and recent actions."
+        },
+        "roles": {
+          "title": "Roles and permissions",
+          "body": "Combine permissions into roles and assign them. Nobody can hand out access they don't have."
+        },
+        "settings": {
+          "title": "Site settings",
+          "body": "Change the name, logo, colors, sharing image and email server without a new release."
+        },
+        "audit": {
+          "title": "Audit log",
+          "body": "Every change made in the console is recorded, with passwords and keys masked."
+        }
+      }
+    },
+    "content": {
+      "title": "Blog and content",
+      "intro": "From the first draft to a post on the website.",
+      "items": {
+        "schedule": {
+          "title": "Drafts and scheduling",
+          "body": "Publish now or pick a time. A background job puts the post online."
+        },
+        "categories": {
+          "title": "Categories",
+          "body": "Type a category while writing and it becomes a section of the blog."
+        },
+        "covers": {
+          "title": "Covers and summaries",
+          "body": "Used in lists on the site, and when someone shares the link."
+        },
+        "languages": {
+          "title": "Posts in several languages",
+          "body": "Each language has its own version, linked by the same address."
+        }
+      }
+    },
+    "users": {
+      "title": "User accounts",
+      "intro": "For visitors who become users.",
+      "items": {
+        "signup": {
+          "title": "Sign-up and sign-in",
+          "body": "With email verification and password reset."
+        },
+        "oauth": {
+          "title": "GitHub and Google",
+          "body": "Turn on third-party sign-in by adding your keys."
+        },
+        "workspace": {
+          "title": "Workspace",
+          "body": "A signed-in area with its own layout, ready for your product."
+        },
+        "manage": {
+          "title": "User management",
+          "body": "Find users in the console and disable accounts. That signs them out right away."
+        }
+      }
+    },
+    "ai": {
+      "title": "AI",
+      "intro": "One interface, whichever provider you use.",
+      "items": {
+        "models": {
+          "title": "Switch models",
+          "body": "Business code asks for a purpose, such as fast or smart. You choose the model behind it in the console."
+        },
+        "fallback": {
+          "title": "Fallback models",
+          "body": "When a model fails, the next one on your list takes over."
+        },
+        "kinds": {
+          "title": "More than chat",
+          "body": "Images, speech, video, embeddings and reranking work the same way."
+        },
+        "keys": {
+          "title": "Protected keys",
+          "body": "API keys are stored encrypted, and the console only shows them masked."
+        }
+      }
+    },
+    "desktop": {
+      "title": "Desktop app",
+      "intro": "Ship to people's computers, and keep them up to date.",
+      "items": {
+        "releases": {
+          "title": "Release management",
+          "body": "Upload installers, write release notes and publish by channel."
+        },
+        "updates": {
+          "title": "Automatic updates",
+          "body": "Roll a version out to a share of users first, then to everyone."
+        }
+      }
+    },
+    "operations": {
+      "title": "Operations",
+      "intro": "What keeps the site running once it is live.",
+      "items": {
+        "deploy": {
+          "title": "Deployment",
+          "body": "Configuration for Docker, systemd, PM2, Caddy and nginx."
+        },
+        "monitor": {
+          "title": "Server monitor",
+          "body": "Processor, memory and disk use over the last 24 hours."
+        },
+        "jobs": {
+          "title": "Background jobs",
+          "body": "Failed jobs are retried. The rest you can inspect and restart by hand."
+        },
+        "files": {
+          "title": "File storage",
+          "body": "Local disk or S3-compatible storage. Files still in use can't be deleted by accident."
+        }
+      }
+    }
+  }
+}

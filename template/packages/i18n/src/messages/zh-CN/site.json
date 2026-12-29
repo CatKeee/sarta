@@ -13,5 +13,13 @@
   "error": "页面出错了",
   "errorHint": "请重试。如果一直出现，请联系我们。",
   "terms": "服务条款",
-  "privacy": "隐私政策"
+  "privacy": "隐私政策",
+  "features": "功能",
+  "about": "关于",
+  "navigation": "主导航",
+  "groups": {
+    "product": "产品",
+    "resources": "资源",
+    "company": "公司"
+  }
 }

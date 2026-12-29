@@ -15,6 +15,13 @@
       "when": 1798042884087,
       "tag": "0001_files-and-metrics",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798515161213,
+      "tag": "0002_workbench-and-categories",
+      "breakpoints": true
     }
   ]
 }

@@ -12,6 +12,7 @@ async function assertSlugFree(slug: string, locale: string, exceptId?: string) {
 }
 
 export const listPosts = repo.list
+export const listCategories = repo.categories
 export const getPost = async (id: string) => found(await repo.byId(id))
 
 export async function createPost(input: repo.PostValues) {
@@ -41,15 +42,26 @@ export async function removePost(id: string) {
   return post
 }
 
-export async function listPublished(page: number, locale = defaultLocale as string) {
+export async function listPublished({
+  page,
+  category,
+  locale = defaultLocale,
+}: {
+  page: number
+  category?: string
+  locale?: string
+}) {
   return repo.list({
     page,
     pageSize: await getSetting("posts.pageSize"),
     status: "published",
     sort: "publishedAt",
     locale,
+    category,
   })
 }
+export const publishedCategories = (locale: string = defaultLocale) =>
+  repo.categories({ locale, status: "published" })
 export async function getPublished(slug: string, locale = defaultLocale as string) {
   const post = found(await repo.bySlug(slug, locale))
   if (post.status !== "published") throw appError("NOT_FOUND")

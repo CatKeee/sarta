@@ -73,4 +73,5 @@ On phones the filters move into a drawer and table rows become cards, both from 
 - Failed mutations show an error by themselves, and successful ones refresh every query. No need to handle each one.
 - Filters and page numbers go in the URL (`validateSearch: listSearch.extend(…)`), so they survive a refresh. Changing a filter goes back to page 1.
 - Few fields: a dialog. Many fields or long text: a separate page, with `useBlocker` to protect unsaved changes.
-- Dashboard stats: `dashboardStats.push(...)` in the module's `*.admin.ts`, with the message key `dashboard.stats.<key>`.
+- The home page is the workbench (`routes/_app/index.tsx`). Every staff member sees it whatever their role, so it only shows what is theirs: their menu entries, to-dos and own recent actions. Company-wide numbers belong on the dashboard, which needs `dashboard:read`.
+- Dashboard stats: `dashboardStats.push({ key, permission, load })` in the module's `*.admin.ts`, with the message key `dashboard.stats.<key>`. People without that permission don't get the number.

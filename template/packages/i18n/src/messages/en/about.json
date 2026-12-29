@@ -1,0 +1,21 @@
+{
+  "title": "About",
+  "heading": "About {name}",
+  "principlesTitle": "What we care about",
+  "principles": {
+    "ownership": {
+      "title": "Your data stays yours",
+      "body": "The site, its database and the uploaded files run on servers you choose. You can move them whenever you like."
+    },
+    "access": {
+      "title": "Access starts closed",
+      "body": "New staff see nothing but their own page until someone gives them a role. Every change in the console leaves a record."
+    },
+    "clarity": {
+      "title": "Plain words",
+      "body": "Buttons say what they do, and errors say what to do next. That goes for every language on the site."
+    }
+  },
+  "contactTitle": "Contact",
+  "contactBody": "Questions, suggestions or something that doesn't work? Write to us."
+}

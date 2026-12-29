@@ -15,6 +15,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     routing.locales.map((locale) => ({ url: siteUrl + getPathname({ locale, href }) }))
   const pages: MetadataRoute.Sitemap = [
     ...entry("/"),
+    ...entry("/features"),
+    ...entry("/about"),
     // #if posts
     ...entry("/blog"),
     // #endif

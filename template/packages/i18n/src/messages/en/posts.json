@@ -10,7 +10,8 @@
     "content": "Content",
     "cover": "Cover",
     "locale": "Language",
-    "publishedAt": "Published"
+    "publishedAt": "Published",
+    "category": "Category"
   },
   "slugHint": "Lowercase letters, numbers and hyphens",
   "contentHint": "Markdown supported",
@@ -30,5 +31,6 @@
   "summarize": "Summarize with AI",
   "uploadCover": "Upload cover",
   "removeCover": "Remove cover",
-  "searchPlaceholder": "Search title"
+  "searchPlaceholder": "Search title",
+  "categoryHint": "Groups posts on the blog. Pick one or type a new one"
 }

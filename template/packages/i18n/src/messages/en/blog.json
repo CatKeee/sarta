@@ -1,8 +1,14 @@
 {
   "title": "Blog",
   "description": "Product updates and how-tos.",
+  "all": "All",
+  "categories": "Categories",
   "empty": "No posts published yet.",
-  "back": "Back to blog",
+  "emptyCategory": "No posts in this category yet.",
+  "showAll": "See all posts",
+  "pages": "Pages",
   "older": "Older posts",
-  "newer": "Newer posts"
+  "newer": "Newer posts",
+  "readingTime": "{minutes} min read",
+  "more": "Keep reading"
 }

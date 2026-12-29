@@ -14,7 +14,7 @@ import {
   // #endif
 } from "../base.ts"
 
-export const permissions = ["job:read", "job:retry", "system:read"] as const
+export const permissions = ["dashboard:read", "job:read", "job:retry", "system:read"] as const
 
 export const settings = defineSettings({
   "site.name": {
@@ -159,12 +159,14 @@ export const admin = {
         permissions: z.array(z.string()),
       }),
     ),
-  dashboard: adminApi(AUTHENTICATED)
+  /** dashboard:read opens the page. Each figure also needs the permission of the data it counts */
+  dashboard: adminApi("dashboard:read")
     .route({ method: "GET", path: "/admin/dashboard" })
     .output(
       z.object({
         stats: z.array(z.object({ key: z.string(), value: z.number() })),
-        activity: z.array(z.object({ date: z.string(), count: z.int() })),
+        /** null without audit:read */
+        activity: z.array(z.object({ date: z.string(), count: z.int() })).nullable(),
       }),
     ),
   info: adminApi("system:read")

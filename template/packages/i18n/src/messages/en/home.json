@@ -1,32 +1,139 @@
 {
   "title": "Turn an idea into a product you can ship",
-  "description": "The website, workspace and admin console are already connected. Start with your first feature.",
+  "description": "The website and admin console are already connected. Permissions, files and settings work from day one, so you can start with your own feature.",
   "start": "Get started",
+  "explore": "See the features",
   "readDocs": "Read the docs",
   "preview": {
-    "title": "Workspace",
-    "question": "Sum up this week's updates in three sentences",
-    "answer": "Scheduled publishing is in. File downloads can resume. Sign-in supports two-factor authentication."
-  },
-  "featuresTitle": "What's already here",
-  "features": {
-    "workspace": {
-      "title": "User workspace",
-      "body": "Sign-up, sign-in, password reset and account settings work out of the box."
+    "menu": {
+      "workbench": "Workbench",
+      "content": "Content",
+      "people": "People",
+      "files": "Files",
+      "settings": "Settings"
     },
-    "console": {
-      "title": "Admin console",
-      "body": "Manage people, permissions, settings and content. Every change is logged."
+    "create": "New",
+    "rows": {
+      "first": {
+        "title": "Release notes for version 1.2",
+        "time": "Draft saved today",
+        "status": "Draft"
+      },
+      "second": {
+        "title": "What's coming next month",
+        "time": "Tomorrow, 09:00",
+        "status": "Scheduled"
+      },
+      "third": {
+        "title": "How we set up roles for a small team",
+        "time": "Monday",
+        "status": "Published"
+      },
+      "fourth": {
+        "title": "Old price list",
+        "time": "Last year",
+        "status": "Archived"
+      }
+    }
+  },
+  "palettes": "Six palettes are included. Pick one and the whole site follows.",
+  "featuresTitle": "What a launch needs is already here",
+  "allFeatures": "All features",
+  "panels": {
+    "roles": {
+      "title": "Everyone sees only their part",
+      "body": "Give each role the pages and data it needs. The server checks every request, so hiding a button is never the only protection.",
+      "visual": {
+        "role": "Content editor",
+        "view": "View posts",
+        "edit": "Edit posts",
+        "publish": "Publish posts",
+        "staff": "View staff"
+      }
+    },
+    "publish": {
+      "title": "Write now, publish later",
+      "body": "Keep drafts, schedule a time and write in several languages. Categories appear on the blog by themselves.",
+      "visual": {
+        "draft": {
+          "label": "Draft",
+          "time": "Friday"
+        },
+        "scheduled": {
+          "label": "Scheduled",
+          "time": "Monday, 09:00"
+        },
+        "published": {
+          "label": "Published",
+          "time": "Goes live by itself"
+        }
+      }
     },
     "ai": {
       "title": "AI built in",
-      "body": "Chat, images, speech and video share one interface. Change models without touching code."
+      "body": "Chat, images, speech and video share one interface. Change models without touching code.",
+      "visual": {
+        "question": "Sum up this week's updates in two sentences",
+        "answer": "Posts can now be scheduled, and sign-in supports two-factor authentication. File downloads can resume."
+      }
+    }
+  },
+  "more": {
+    "workspace": {
+      "title": "User accounts",
+      "body": "Sign-up, sign-in, password reset and a workspace of their own."
+    },
+    "files": {
+      "title": "Files",
+      "body": "Keep uploads on the server's disk or in S3-compatible storage. Type and size are checked."
     },
     "themes": {
       "title": "Themes and languages",
-      "body": "Six palettes in light and dark, with Chinese and English already translated."
+      "body": "Light and dark mode, with English and Chinese already translated."
+    },
+    "deploy": {
+      "title": "Runs on one server",
+      "body": "Configuration for Docker, systemd and PM2 is included."
+    }
+  },
+  "stepsTitle": "Live in three steps",
+  "steps": {
+    "admin": {
+      "title": "Create the administrator",
+      "body": "The first start prints a setup link in the terminal. Open it to create the first account."
+    },
+    "site": {
+      "title": "Fill in your site",
+      "body": "Set the name, logo, colors and contact address in the console. The website follows within a minute."
+    },
+    "deploy": {
+      "title": "Put it on a server",
+      "body": "Follow the deployment guide, with Docker or without, then point your domain to it."
     }
   },
   "latest": "Latest posts",
-  "allPosts": "All posts"
+  "allPosts": "All posts",
+  "questionsTitle": "Common questions",
+  "questions": {
+    "code": {
+      "q": "Do I need to write code?",
+      "a": "Not for everyday work: content, people and settings are all managed in the console. Adding a feature of your own does take development."
+    },
+    "data": {
+      "q": "Where is my data kept?",
+      "a": "In a database and storage you control: on your own server, or with the storage service you choose."
+    },
+    "brand": {
+      "q": "Can I use my own brand?",
+      "a": "Yes. Change the name, logo, colors and footer details in the console. The page texts are in the project's translation files."
+    },
+    "languages": {
+      "q": "Which languages are supported?",
+      "a": "English and Simplified Chinese. The home page follows the browser's language, and visitors can switch at any time."
+    }
+  },
+  "closing": {
+    "title": "Start with your first feature",
+    "body": "The groundwork is done. What comes next is yours."
+  }
 }

@@ -5,7 +5,11 @@ import { found } from "../../core/errors.ts"
 import { os } from "../../core/rpc.ts"
 import { users, userSessions } from "./users.table.ts"
 
-dashboardStats.push({ key: "users", load: async () => (await db.select({ n: count() }).from(users))[0]!.n })
+dashboardStats.push({
+  key: "users",
+  permission: "user:read",
+  load: async () => (await db.select({ n: count() }).from(users))[0]!.n,
+})
 
 export const handlers = {
   list: os.admin.users.list.handler(({ input }) => {

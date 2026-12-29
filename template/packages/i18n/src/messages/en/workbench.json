@@ -1,0 +1,47 @@
+{
+  "title": "Workbench",
+  "greeting": {
+    "morning": "Good morning, {name}",
+    "afternoon": "Good afternoon, {name}",
+    "evening": "Good evening, {name}"
+  },
+  "protect": {
+    "title": "Your account is only protected by a password",
+    "body": "With two-factor authentication, a leaked password isn't enough to sign in.",
+    "action": "Set up"
+  },
+  "shortcuts": "Your pages",
+  "noShortcuts": "Your role doesn't open any pages yet. Ask an administrator for access.",
+  "todos": {
+    "title": "My to-dos",
+    "placeholder": "Add a to-do and press Enter",
+    "add": "Add",
+    "empty": "Nothing to do. Only you can see this list.",
+    "clearDone": "Clear finished",
+    "rename": "Edit",
+    "remove": "Delete {title}"
+  },
+  "recent": {
+    "title": "My recent actions",
+    "empty": "Changes you make in the console show up here."
+  },
+  "verbs": {
+    "create": "Create",
+    "update": "Edit",
+    "remove": "Delete",
+    "publish": "Publish",
+    "archive": "Archive",
+    "upload": "Upload",
+    "completeUpload": "Upload",
+    "createUpload": "Start upload",
+    "setDisabled": "Enable or disable",
+    "resetPassword": "Reset password",
+    "retryJob": "Retry job",
+    "testMail": "Send test email",
+    "updateConfig": "Edit configuration",
+    "run": "Test run",
+    "addArtifact": "Add package",
+    "removeArtifact": "Remove package",
+    "withdraw": "Withdraw"
+  }
+}

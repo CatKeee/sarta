@@ -35,7 +35,11 @@ function Login() {
   })
   if (step === "second") return <SecondFactor onDone={enter} />
   return (
-    <AuthCard title={t("auth.consoleTitle")}>
+    <AuthCard
+      title={t("auth.consoleTitle")}
+      description={t("auth.consoleHint")}
+      footer={t("auth.accountHelp")}
+    >
       <form noValidate onSubmit={form.submit((v) => signIn.mutate(v))}>
         <FieldGroup>
           <TextField
@@ -52,7 +56,6 @@ function Login() {
             autoComplete="current-password"
             value={form.values.password}
             error={form.errors.password}
-            hint={t("auth.forgotHint")}
             onChange={(v) => form.set("password", v)}
           />
           <Button type="submit" size="lg" disabled={signIn.isPending || signIn.isSuccess}>

@@ -10,7 +10,8 @@
     "system": "System monitor",
     "ai": "AI",
     "post": "Posts",
-    "release": "Releases"
+    "release": "Releases",
+    "dashboard": "Dashboard"
   },
   "actions": {
     "read": "View",

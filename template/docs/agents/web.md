@@ -11,8 +11,12 @@
 | `apps/web/content/docs` | Docs content. English in `xx.mdx`, Chinese in `xx.zh-CN.mdx` |
 <!-- #endif -->
 
-- Every product needs its own website; the home page is only a placeholder. Write it from `docs/product/brief.md` and don't keep the template's text or section order. The workspace keeps its shared layout.
-- Navigation is in `apps/web/components/site-nav.ts`.
+- Every product needs its own website; the home, features and about pages are only a starting point. Write them from `docs/product/brief.md` and don't keep the template's text or section order. The workspace keeps its shared layout.
+- Navigation is in `apps/web/components/site-nav.ts`. The header, phone menu and footer all read it; `group` is the footer column.
+- Inner pages start with `PageHeader` (`apps/web/components/page-header.tsx`).
+<!-- #if posts -->
+- Blog categories come from the posts themselves: a category appears once a published post in that language uses it.
+<!-- #endif -->
 <!-- #if users -->
 - The workspace menu is in `apps/web/components/workspace-shell.tsx`.
 <!-- #endif -->

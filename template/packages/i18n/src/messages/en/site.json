@@ -13,5 +13,13 @@
   "error": "Something went wrong",
   "errorHint": "Try again. If it keeps happening, contact us.",
   "terms": "Terms",
-  "privacy": "Privacy"
+  "privacy": "Privacy",
+  "features": "Features",
+  "about": "About",
+  "navigation": "Main navigation",
+  "groups": {
+    "product": "Product",
+    "resources": "Resources",
+    "company": "Company"
+  }
 }

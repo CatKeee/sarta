@@ -43,7 +43,7 @@ export const os = implement(contract)
       let info: AuditInfo = {}
       const audit = (added: AuditInfo): void => void (info = added)
       const result = await next({ context: { audit } })
-      if (route.method !== "GET")
+      if (route.method !== "GET" && meta.audit !== false)
         await recordAudit({ context, ...info, staff, action: path.slice(1).join("."), input })
       return result
     }

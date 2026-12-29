@@ -24,6 +24,9 @@
   @apply font-semibold text-balance;
   margin-top: 2em;
 }
+.article > :first-child {
+  margin-top: 0;
+}
 .article h1 {
   @apply text-2xl;
 }

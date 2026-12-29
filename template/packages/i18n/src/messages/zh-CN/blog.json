@@ -1,8 +1,14 @@
 {
   "title": "博客",
   "description": "产品更新和使用经验。",
+  "all": "全部",
+  "categories": "分类",
   "empty": "还没有发布文章。",
-  "back": "返回博客",
+  "emptyCategory": "这个分类下还没有文章。",
+  "showAll": "查看全部文章",
+  "pages": "翻页",
   "older": "更早的文章",
-  "newer": "更新的文章"
+  "newer": "更新的文章",
+  "readingTime": "阅读约 {minutes} 分钟",
+  "more": "继续阅读"
 }

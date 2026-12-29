@@ -24,6 +24,7 @@ import {
   SidebarTrigger,
   useSidebar,
 } from "@app/ui/components/sidebar"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@app/ui/components/tooltip"
 import { Link, useRouter, useRouterState } from "@tanstack/react-router"
 import type { LucideIcon } from "lucide-react"
 import { ChevronsUpDownIcon } from "lucide-react"
@@ -49,13 +50,11 @@ declare module "@tanstack/react-router" {
 }
 const groups: NavItem["group"][] = ["overview", "content", "people", "system"]
 
-function Navigation() {
-  const t = useTranslations()
+/** Every menu page the signed-in person may open */
+export function useNavItems() {
   const router = useRouter()
   const can = useCan()
-  const { setOpenMobile } = useSidebar()
-  const pathname = useRouterState({ select: (s) => s.location.pathname })
-  const items = Object.values(
+  return Object.values(
     router.routesById as unknown as Record<
       string,
       { fullPath: string; options: { staticData?: { nav?: NavItem } } }
@@ -65,7 +64,14 @@ function Navigation() {
       options.staticData?.nav ? [{ ...options.staticData.nav, to: fullPath.replace(/(.)\/$/, "$1") }] : [],
     )
     .filter((item) => can(item.permission))
-    .sort((a, b) => a.order - b.order)
+    .sort((a, b) => groups.indexOf(a.group) - groups.indexOf(b.group) || a.order - b.order)
+}
+
+function Navigation() {
+  const t = useTranslations()
+  const { setOpenMobile } = useSidebar()
+  const pathname = useRouterState({ select: (s) => s.location.pathname })
+  const items = useNavItems()
   return groups.map((group) => {
     const visible = items.filter((i) => i.group === group)
     if (!visible.length) return null
@@ -129,24 +135,49 @@ function AccountMenu() {
   )
 }
 
-export function AppShell({ children }: { children: ReactNode }) {
+/** Collapsed, there is only room for the logo: the toggle takes its place on hover and keyboard focus */
+function Brand() {
+  const t = useTranslations("common")
   const { name, logo, logoDark } = useSite()
+  const { open } = useSidebar()
+  const label = t(open ? "collapseSidebar" : "expandSidebar")
+  return (
+    <div className="group/brand relative flex items-center gap-1">
+      <SidebarMenu className="flex-1">
+        <SidebarMenuItem>
+          <SidebarMenuButton size="lg" render={<Link to="/" />}>
+            <SiteMark
+              name={name}
+              logo={logo}
+              logoDark={logoDark}
+              className="group-data-[collapsible=icon]:m-1 group-data-[collapsible=icon]:size-6 group-data-[collapsible=icon]:text-xs group-data-[collapsible=icon]:group-hover/brand:opacity-0 group-data-[collapsible=icon]:group-has-[[data-sidebar=trigger]:focus-visible]/brand:opacity-0"
+            />
+            <span className="truncate font-semibold">{name}</span>
+          </SidebarMenuButton>
+        </SidebarMenuItem>
+      </SidebarMenu>
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <SidebarTrigger
+              aria-label={label}
+              className="shrink-0 text-muted-foreground group-data-[collapsible=icon]:absolute group-data-[collapsible=icon]:inset-0 group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:opacity-0 group-data-[collapsible=icon]:group-hover/brand:opacity-100 group-data-[collapsible=icon]:focus-visible:opacity-100 max-md:hidden"
+            />
+          }
+        />
+        <TooltipContent side="right">{label}</TooltipContent>
+      </Tooltip>
+    </div>
+  )
+}
+
+export function AppShell({ children }: { children: ReactNode }) {
   return (
     <SettingsDialogProvider>
       <SidebarProvider>
         <Sidebar collapsible="icon">
           <SidebarHeader>
-            <div className="flex items-center gap-1 group-data-[collapsible=icon]:flex-col">
-              <SidebarMenu className="flex-1">
-                <SidebarMenuItem>
-                  <SidebarMenuButton size="lg" render={<Link to="/" />}>
-                    <SiteMark name={name} logo={logo} logoDark={logoDark} />
-                    <span className="truncate font-semibold">{name}</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              </SidebarMenu>
-              <SidebarTrigger className="shrink-0 text-muted-foreground max-md:hidden" />
-            </div>
+            <Brand />
           </SidebarHeader>
           <SidebarContent>
             <Navigation />

@@ -23,6 +23,7 @@ The file name suffix decides how a file is collected. With `pnpm dev` running, n
 ## API
 
 - `adminApi(permission)` is for staff, `appApi` for signed-in website users, `publicApi` for anyone. The server refuses to start if a permission code is missing or misspelled.
+- `personalApi` is for a staff member's own data, such as their to-dos: signing in is enough and nothing is written to the audit log. Put `staffOf(context).id` in the repo's condition.
 - Every procedure has `.route({ method, path })`, `.input()` and `.output()`. Read-only ones use GET; all other methods are written to the audit log automatically. Name what was changed with `context.audit({ target: row.name })`.
 - Website users may only touch their own data: put `userOf(context).id` in the repo's condition, never rely on an ID sent by the frontend alone.
 - Lists use `listQuery.extend({...})` and `listOutput()`, with `paginate()` on the database side and `contains()` for text search.

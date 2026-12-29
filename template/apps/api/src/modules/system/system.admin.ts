@@ -16,36 +16,55 @@ const { version } = JSON.parse(
 ) as { version: string }
 
 dashboardStats.push(
-  { key: "staff", load: async () => (await db.select({ n: count() }).from(staff))[0]!.n },
-  { key: "files", load: async () => (await db.select({ n: count() }).from(files))[0]!.n },
+  {
+    key: "staff",
+    permission: "staff:read",
+    load: async () => (await db.select({ n: count() }).from(staff))[0]!.n,
+  },
+  {
+    key: "files",
+    permission: "file:read",
+    load: async () => (await db.select({ n: count() }).from(files))[0]!.n,
+  },
   {
     key: "failedJobs",
+    permission: "job:read",
     load: async () => (await db.select({ n: count() }).from(jobs).where(eq(jobs.status, "failed")))[0]!.n,
   },
 )
 
 const DAY = 86_400_000
+/** Console actions per day, the last 14 days */
+async function dailyActions() {
+  const since = new Date(Math.floor(Date.now() / DAY) * DAY - 13 * DAY)
+  const rows = await db
+    .select({ at: auditLogs.createdAt })
+    .from(auditLogs)
+    .where(gte(auditLogs.createdAt, since))
+    .limit(20_000)
+  const counts = Map.groupBy(rows, (r) => r.at.toISOString().slice(0, 10))
+  return Array.from({ length: 14 }, (_, i) => {
+    const date = new Date(since.getTime() + i * DAY).toISOString().slice(0, 10)
+    return { date, count: counts.get(date)?.length ?? 0 }
+  })
+}
 
 export const handlers = {
   me: os.admin.system.me.handler(({ context }) => {
     const me = staffOf(context)
     return { ...me, permissions: [...me.permissions] }
   }),
-  dashboard: os.admin.system.dashboard.handler(async () => {
-    const since = new Date(Math.floor(Date.now() / DAY) * DAY - 13 * DAY)
-    const [stats, rows] = await Promise.all([
-      Promise.all(dashboardStats.map(async ({ key, load }) => ({ key, value: await load() }))),
-      db
-        .select({ at: auditLogs.createdAt })
-        .from(auditLogs)
-        .where(gte(auditLogs.createdAt, since))
-        .limit(20_000),
+  dashboard: os.admin.system.dashboard.handler(async ({ context }) => {
+    const { permissions } = staffOf(context)
+    const [stats, activity] = await Promise.all([
+      Promise.all(
+        dashboardStats
+          .filter((s) => permissions.has(s.permission))
+          .map(async ({ key, load }) => ({ key, value: await load() })),
+      ),
+      permissions.has("audit:read") ? dailyActions() : null,
     ])
-    const days = Array.from({ length: 14 }, (_, i) =>
-      new Date(since.getTime() + i * DAY).toISOString().slice(0, 10),
-    )
-    const counts = Map.groupBy(rows, (r) => r.at.toISOString().slice(0, 10))
-    return { stats, activity: days.map((date) => ({ date, count: counts.get(date)?.length ?? 0 })) }
+    return { stats, activity }
   }),
   info: os.admin.system.info.handler(async () => {
     const start = performance.now()

@@ -32,6 +32,20 @@ test("a duplicate slug returns a typed error", async () => {
   await expect(api.admin.posts.create({ ...input("dup"), locale: "zh-CN" })).resolves.toBeTruthy()
 })
 
+test("categories come from the posts that use them", async () => {
+  const { api } = await signIn(admin.email)
+  const guest = browser().api.public.posts
+  const news = await api.admin.posts.create({ ...input("news-1"), category: " News " })
+  await api.admin.posts.create({ ...input("guide-1"), category: "Guides" })
+  await api.admin.posts.publish({ id: news.id })
+  // Editors get suggestions from drafts too; visitors only see what they can read
+  expect((await api.admin.posts.categories({ locale: "en" })).map((c) => c.name)).toEqual(["Guides", "News"])
+  expect(await guest.categories({ locale: "en" })).toEqual([{ name: "News", count: 1 }])
+  expect(await guest.categories({ locale: "zh-CN" })).toEqual([])
+  expect((await guest.list({ locale: "en", category: "News" })).items.map((p) => p.slug)).toEqual(["news-1"])
+  expect((await guest.list({ locale: "en", category: "Guides" })).total).toBe(0)
+})
+
 test("scheduled posts go live on time", async () => {
   const { api } = await signIn(admin.email)
   const post = await api.admin.posts.create(input("later"))
